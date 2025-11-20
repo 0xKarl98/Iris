@@ -8,7 +8,7 @@ use std::path::Path;
 use ark_ec::VariableBaseMSM;
 use ark_serialize::{CanonicalDeserialize, CanonicalSerialize};
 
-use server_aided_SNARK::emsm::pederson::Pedersen;
+use iris::emsm::pederson::Pedersen;
 
 fn setup_dir() -> &'static str {
     "setup"

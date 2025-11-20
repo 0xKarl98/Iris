@@ -1,6 +1,5 @@
 use ark_ec::CurveGroup;
 use ark_ff::PrimeField;
-use rayon::*;
 use rayon::iter::IntoParallelRefIterator;
 use crate::emsm::dual_lpn::{DualLPNInstance};
 use crate::emsm::pederson::Pedersen;
@@ -112,6 +111,15 @@ impl<F, G> EmsmPublicParams<F, G> where
         let msm_result = G::msm(&self.pedersen.generators, &encrypted_witness).unwrap();
 
         msm_result.into_affine()
+    }
+
+    /// Optional sanity check: recompute the MSM locally to validate a server response.
+    /// Useful in tests or spot-checks to detect a dishonest/buggy server.
+    pub fn verify_server_msm(&self, encrypted_witness: &[F], claimed: &G::Affine) -> bool {
+        match G::msm(&self.pedersen.generators, encrypted_witness) {
+            Ok(local) => local.into_affine() == *claimed,
+            Err(_) => false,
+        }
     }
 }
 

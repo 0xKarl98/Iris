@@ -1,10 +1,10 @@
 use ark_std::UniformRand;
 use criterion::{criterion_group, criterion_main, Criterion, BenchmarkId, black_box};
 use rand::thread_rng;
-use server_aided_SNARK::emsm::dual_lpn::DualLPNInstance;
-use server_aided_SNARK::emsm::emsm::EmsmPublicParams;
-use server_aided_SNARK::emsm::pederson::Pedersen;
-use server_aided_SNARK::emsm::sparse_vec::SparseVector;
+use iris::emsm::dual_lpn::DualLPNInstance;
+use iris::emsm::emsm::EmsmPublicParams;
+use iris::emsm::pederson::Pedersen;
+use iris::emsm::sparse_vec::SparseVector;
 
 type F = ark_bn254::Fr;
 type G1Projective = ark_bn254::G1Projective;

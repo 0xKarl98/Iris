@@ -1,0 +1,358 @@
+warning: Patch `ark-poly-commit v0.4.0 (https://github.com/arkworks-rs/poly-commit/?rev=12f5529#12f5529c)` was not used in the crate graph.
+Patch `ark-test-curves v0.4.2 (https://github.com/arkworks-rs/algebra/?rev=2a80c54#2a80c546)` was not used in the crate graph.
+Check that the patched package version and available features are compatible
+with the dependency requirements. If the patch has a different version from
+what is locked in the Cargo.lock file, run `cargo update` to use the new
+version. This may also occur with an optional dependency that is not enabled.
+   0.221878500s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="iris"}: cargo::core::compiler::fingerprint: fingerprint error for iris v0.1.0 (/Users/yuhang/server-aided-snarks-1)/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("iris", ["lib"], "/Users/yuhang/server-aided-snarks-1/src/lib.rs", Edition2021) }
+   0.221911458s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="iris"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/yuhang/server-aided-snarks-1/target/debug/.fingerprint/iris-73b903f9757a4c31/lib-iris`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: std::backtrace::Backtrace::create
+   1: std::backtrace::Backtrace::capture
+   2: cargo_util::paths::read_bytes
+   3: cargo_util::paths::read
+   4: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   5: cargo::core::compiler::fingerprint::prepare_target
+   6: cargo::core::compiler::compile
+   7: <cargo::core::compiler::build_runner::BuildRunner>::compile
+   8: cargo::ops::cargo_compile::compile_ws
+   9: cargo::ops::cargo_compile::compile_with_exec
+  10: cargo::ops::cargo_compile::compile
+  11: cargo::commands::check::exec
+  12: <cargo::cli::Exec>::exec
+  13: cargo::main
+  14: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  15: std::rt::lang_start::<()>::{closure#0}
+  16: std::rt::lang_start_internal
+  17: _main
+   0.235711250s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="iris"}: cargo::core::compiler::fingerprint: fingerprint error for iris v0.1.0 (/Users/yuhang/server-aided-snarks-1)/Check { test: true }/TargetInner { name_inferred: true, ..: lib_target("iris", ["lib"], "/Users/yuhang/server-aided-snarks-1/src/lib.rs", Edition2021) }
+   0.235725500s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="iris"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/yuhang/server-aided-snarks-1/target/debug/.fingerprint/iris-dd0de392ce4aafaa/test-lib-iris`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: std::backtrace::Backtrace::create
+   1: std::backtrace::Backtrace::capture
+   2: cargo_util::paths::read_bytes
+   3: cargo_util::paths::read
+   4: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   5: cargo::core::compiler::fingerprint::prepare_target
+   6: cargo::core::compiler::compile
+   7: <cargo::core::compiler::build_runner::BuildRunner>::compile
+   8: cargo::ops::cargo_compile::compile_ws
+   9: cargo::ops::cargo_compile::compile_with_exec
+  10: cargo::ops::cargo_compile::compile
+  11: cargo::commands::check::exec
+  12: <cargo::cli::Exec>::exec
+  13: cargo::main
+  14: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  15: std::rt::lang_start::<()>::{closure#0}
+  16: std::rt::lang_start_internal
+  17: _main
+   0.236460208s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="accumulate"}: cargo::core::compiler::fingerprint: fingerprint error for iris v0.1.0 (/Users/yuhang/server-aided-snarks-1)/Check { test: true }/TargetInner { kind: "bench", name: "accumulate", tested: false, harness: false, ..: with_path("/Users/yuhang/server-aided-snarks-1/benches/accumulate.rs", Edition2021) }
+   0.236466250s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="accumulate"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/yuhang/server-aided-snarks-1/target/debug/.fingerprint/iris-5c0bf9c65ffd495c/test-bench-accumulate`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: std::backtrace::Backtrace::create
+   1: std::backtrace::Backtrace::capture
+   2: cargo_util::paths::read_bytes
+   3: cargo_util::paths::read
+   4: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   5: cargo::core::compiler::fingerprint::prepare_target
+   6: cargo::core::compiler::compile
+   7: <cargo::core::compiler::build_runner::BuildRunner>::compile
+   8: cargo::ops::cargo_compile::compile_ws
+   9: cargo::ops::cargo_compile::compile_with_exec
+  10: cargo::ops::cargo_compile::compile
+  11: cargo::commands::check::exec
+  12: <cargo::cli::Exec>::exec
+  13: cargo::main
+  14: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  15: std::rt::lang_start::<()>::{closure#0}
+  16: std::rt::lang_start_internal
+  17: _main
+   0.237533750s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="dual_lpn"}: cargo::core::compiler::fingerprint: fingerprint error for iris v0.1.0 (/Users/yuhang/server-aided-snarks-1)/Check { test: true }/TargetInner { kind: "bench", name: "dual_lpn", tested: false, harness: false, ..: with_path("/Users/yuhang/server-aided-snarks-1/benches/dual_lpn.rs", Edition2021) }
+   0.237549208s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="dual_lpn"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/yuhang/server-aided-snarks-1/target/debug/.fingerprint/iris-8ef58ea48e539aad/test-bench-dual_lpn`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: std::backtrace::Backtrace::create
+   1: std::backtrace::Backtrace::capture
+   2: cargo_util::paths::read_bytes
+   3: cargo_util::paths::read
+   4: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   5: cargo::core::compiler::fingerprint::prepare_target
+   6: cargo::core::compiler::compile
+   7: <cargo::core::compiler::build_runner::BuildRunner>::compile
+   8: cargo::ops::cargo_compile::compile_ws
+   9: cargo::ops::cargo_compile::compile_with_exec
+  10: cargo::ops::cargo_compile::compile
+  11: cargo::commands::check::exec
+  12: <cargo::cli::Exec>::exec
+  13: cargo::main
+  14: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  15: std::rt::lang_start::<()>::{closure#0}
+  16: std::rt::lang_start_internal
+  17: _main
+   0.238918458s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="dual_steps"}: cargo::core::compiler::fingerprint: fingerprint error for iris v0.1.0 (/Users/yuhang/server-aided-snarks-1)/Check { test: true }/TargetInner { kind: "bench", name: "dual_steps", tested: false, harness: false, ..: with_path("/Users/yuhang/server-aided-snarks-1/benches/dual_steps.rs", Edition2021) }
+   0.238935417s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="dual_steps"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/yuhang/server-aided-snarks-1/target/debug/.fingerprint/iris-b81887f73c9e34d9/test-bench-dual_steps`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: std::backtrace::Backtrace::create
+   1: std::backtrace::Backtrace::capture
+   2: cargo_util::paths::read_bytes
+   3: cargo_util::paths::read
+   4: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   5: cargo::core::compiler::fingerprint::prepare_target
+   6: cargo::core::compiler::compile
+   7: <cargo::core::compiler::build_runner::BuildRunner>::compile
+   8: cargo::ops::cargo_compile::compile_ws
+   9: cargo::ops::cargo_compile::compile_with_exec
+  10: cargo::ops::cargo_compile::compile
+  11: cargo::commands::check::exec
+  12: <cargo::cli::Exec>::exec
+  13: cargo::main
+  14: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  15: std::rt::lang_start::<()>::{closure#0}
+  16: std::rt::lang_start_internal
+  17: _main
+   0.240232417s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="emsm"}: cargo::core::compiler::fingerprint: fingerprint error for iris v0.1.0 (/Users/yuhang/server-aided-snarks-1)/Check { test: true }/TargetInner { kind: "bench", name: "emsm", tested: false, harness: false, ..: with_path("/Users/yuhang/server-aided-snarks-1/benches/emsm.rs", Edition2021) }
+   0.240247583s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="emsm"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/yuhang/server-aided-snarks-1/target/debug/.fingerprint/iris-aa022f53b46ddb32/test-bench-emsm`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: std::backtrace::Backtrace::create
+   1: std::backtrace::Backtrace::capture
+   2: cargo_util::paths::read_bytes
+   3: cargo_util::paths::read
+   4: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   5: cargo::core::compiler::fingerprint::prepare_target
+   6: cargo::core::compiler::compile
+   7: <cargo::core::compiler::build_runner::BuildRunner>::compile
+   8: cargo::ops::cargo_compile::compile_ws
+   9: cargo::ops::cargo_compile::compile_with_exec
+  10: cargo::ops::cargo_compile::compile
+  11: cargo::commands::check::exec
+  12: <cargo::cli::Exec>::exec
+  13: cargo::main
+  14: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  15: std::rt::lang_start::<()>::{closure#0}
+  16: std::rt::lang_start_internal
+  17: _main
+   0.241615208s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="emsm_pp"}: cargo::core::compiler::fingerprint: fingerprint error for iris v0.1.0 (/Users/yuhang/server-aided-snarks-1)/Check { test: true }/TargetInner { kind: "bench", name: "emsm_pp", tested: false, harness: false, ..: with_path("/Users/yuhang/server-aided-snarks-1/benches/emsm_pp.rs", Edition2021) }
+   0.241630875s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="emsm_pp"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/yuhang/server-aided-snarks-1/target/debug/.fingerprint/iris-8e1b80a792beb9cf/test-bench-emsm_pp`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: std::backtrace::Backtrace::create
+   1: std::backtrace::Backtrace::capture
+   2: cargo_util::paths::read_bytes
+   3: cargo_util::paths::read
+   4: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   5: cargo::core::compiler::fingerprint::prepare_target
+   6: cargo::core::compiler::compile
+   7: <cargo::core::compiler::build_runner::BuildRunner>::compile
+   8: cargo::ops::cargo_compile::compile_ws
+   9: cargo::ops::cargo_compile::compile_with_exec
+  10: cargo::ops::cargo_compile::compile
+  11: cargo::commands::check::exec
+  12: <cargo::cli::Exec>::exec
+  13: cargo::main
+  14: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  15: std::rt::lang_start::<()>::{closure#0}
+  16: std::rt::lang_start_internal
+  17: _main
+   0.242932042s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="f_fold"}: cargo::core::compiler::fingerprint: fingerprint error for iris v0.1.0 (/Users/yuhang/server-aided-snarks-1)/Check { test: true }/TargetInner { kind: "bench", name: "f_fold", tested: false, harness: false, ..: with_path("/Users/yuhang/server-aided-snarks-1/benches/f_fold.rs", Edition2021) }
+   0.242943667s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="f_fold"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/yuhang/server-aided-snarks-1/target/debug/.fingerprint/iris-938bf7643af553bc/test-bench-f_fold`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: std::backtrace::Backtrace::create
+   1: std::backtrace::Backtrace::capture
+   2: cargo_util::paths::read_bytes
+   3: cargo_util::paths::read
+   4: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   5: cargo::core::compiler::fingerprint::prepare_target
+   6: cargo::core::compiler::compile
+   7: <cargo::core::compiler::build_runner::BuildRunner>::compile
+   8: cargo::ops::cargo_compile::compile_ws
+   9: cargo::ops::cargo_compile::compile_with_exec
+  10: cargo::ops::cargo_compile::compile
+  11: cargo::commands::check::exec
+  12: <cargo::cli::Exec>::exec
+  13: cargo::main
+  14: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  15: std::rt::lang_start::<()>::{closure#0}
+  16: std::rt::lang_start_internal
+  17: _main
+   0.244302875s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="groth16"}: cargo::core::compiler::fingerprint: fingerprint error for iris v0.1.0 (/Users/yuhang/server-aided-snarks-1)/Check { test: true }/TargetInner { kind: "bench", name: "groth16", tested: false, harness: false, ..: with_path("/Users/yuhang/server-aided-snarks-1/benches/groth16.rs", Edition2021) }
+   0.244317042s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="groth16"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/yuhang/server-aided-snarks-1/target/debug/.fingerprint/iris-8dadd2da068a74b8/test-bench-groth16`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: std::backtrace::Backtrace::create
+   1: std::backtrace::Backtrace::capture
+   2: cargo_util::paths::read_bytes
+   3: cargo_util::paths::read
+   4: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   5: cargo::core::compiler::fingerprint::prepare_target
+   6: cargo::core::compiler::compile
+   7: <cargo::core::compiler::build_runner::BuildRunner>::compile
+   8: cargo::ops::cargo_compile::compile_ws
+   9: cargo::ops::cargo_compile::compile_with_exec
+  10: cargo::ops::cargo_compile::compile
+  11: cargo::commands::check::exec
+  12: <cargo::cli::Exec>::exec
+  13: cargo::main
+  14: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  15: std::rt::lang_start::<()>::{closure#0}
+  16: std::rt::lang_start_internal
+  17: _main
+   0.245611292s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="kzg"}: cargo::core::compiler::fingerprint: fingerprint error for iris v0.1.0 (/Users/yuhang/server-aided-snarks-1)/Check { test: true }/TargetInner { kind: "bench", name: "kzg", tested: false, harness: false, ..: with_path("/Users/yuhang/server-aided-snarks-1/benches/kzg.rs", Edition2021) }
+   0.245624750s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="kzg"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/yuhang/server-aided-snarks-1/target/debug/.fingerprint/iris-b5b277bef95ffcfd/test-bench-kzg`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: std::backtrace::Backtrace::create
+   1: std::backtrace::Backtrace::capture
+   2: cargo_util::paths::read_bytes
+   3: cargo_util::paths::read
+   4: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   5: cargo::core::compiler::fingerprint::prepare_target
+   6: cargo::core::compiler::compile
+   7: <cargo::core::compiler::build_runner::BuildRunner>::compile
+   8: cargo::ops::cargo_compile::compile_ws
+   9: cargo::ops::cargo_compile::compile_with_exec
+  10: cargo::ops::cargo_compile::compile
+  11: cargo::commands::check::exec
+  12: <cargo::cli::Exec>::exec
+  13: cargo::main
+  14: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  15: std::rt::lang_start::<()>::{closure#0}
+  16: std::rt::lang_start_internal
+  17: _main
+   0.247033208s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="malicious_emsm"}: cargo::core::compiler::fingerprint: fingerprint error for iris v0.1.0 (/Users/yuhang/server-aided-snarks-1)/Check { test: true }/TargetInner { kind: "bench", name: "malicious_emsm", tested: false, harness: false, ..: with_path("/Users/yuhang/server-aided-snarks-1/benches/malicious_emsm.rs", Edition2021) }
+   0.247045792s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="malicious_emsm"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/yuhang/server-aided-snarks-1/target/debug/.fingerprint/iris-d5a7d08f9ef96a99/test-bench-malicious_emsm`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: std::backtrace::Backtrace::create
+   1: std::backtrace::Backtrace::capture
+   2: cargo_util::paths::read_bytes
+   3: cargo_util::paths::read
+   4: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   5: cargo::core::compiler::fingerprint::prepare_target
+   6: cargo::core::compiler::compile
+   7: <cargo::core::compiler::build_runner::BuildRunner>::compile
+   8: cargo::ops::cargo_compile::compile_ws
+   9: cargo::ops::cargo_compile::compile_with_exec
+  10: cargo::ops::cargo_compile::compile
+  11: cargo::commands::check::exec
+  12: <cargo::cli::Exec>::exec
+  13: cargo::main
+  14: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  15: std::rt::lang_start::<()>::{closure#0}
+  16: std::rt::lang_start_internal
+  17: _main
+   0.248289833s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="msm"}: cargo::core::compiler::fingerprint: fingerprint error for iris v0.1.0 (/Users/yuhang/server-aided-snarks-1)/Check { test: true }/TargetInner { kind: "bench", name: "msm", tested: false, harness: false, ..: with_path("/Users/yuhang/server-aided-snarks-1/benches/msm.rs", Edition2021) }
+   0.248301958s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="msm"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/yuhang/server-aided-snarks-1/target/debug/.fingerprint/iris-38a7a6d448bf71ed/test-bench-msm`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: std::backtrace::Backtrace::create
+   1: std::backtrace::Backtrace::capture
+   2: cargo_util::paths::read_bytes
+   3: cargo_util::paths::read
+   4: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   5: cargo::core::compiler::fingerprint::prepare_target
+   6: cargo::core::compiler::compile
+   7: <cargo::core::compiler::build_runner::BuildRunner>::compile
+   8: cargo::ops::cargo_compile::compile_ws
+   9: cargo::ops::cargo_compile::compile_with_exec
+  10: cargo::ops::cargo_compile::compile
+  11: cargo::commands::check::exec
+  12: <cargo::cli::Exec>::exec
+  13: cargo::main
+  14: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  15: std::rt::lang_start::<()>::{closure#0}
+  16: std::rt::lang_start_internal
+  17: _main
+   0.249551750s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="nova"}: cargo::core::compiler::fingerprint: fingerprint error for iris v0.1.0 (/Users/yuhang/server-aided-snarks-1)/Check { test: true }/TargetInner { kind: "bench", name: "nova", tested: false, harness: false, ..: with_path("/Users/yuhang/server-aided-snarks-1/benches/nova.rs", Edition2021) }
+   0.249563750s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="nova"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/yuhang/server-aided-snarks-1/target/debug/.fingerprint/iris-06a21560b58bc20a/test-bench-nova`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: std::backtrace::Backtrace::create
+   1: std::backtrace::Backtrace::capture
+   2: cargo_util::paths::read_bytes
+   3: cargo_util::paths::read
+   4: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   5: cargo::core::compiler::fingerprint::prepare_target
+   6: cargo::core::compiler::compile
+   7: <cargo::core::compiler::build_runner::BuildRunner>::compile
+   8: cargo::ops::cargo_compile::compile_ws
+   9: cargo::ops::cargo_compile::compile_with_exec
+  10: cargo::ops::cargo_compile::compile
+  11: cargo::commands::check::exec
+  12: <cargo::cli::Exec>::exec
+  13: cargo::main
+  14: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  15: std::rt::lang_start::<()>::{closure#0}
+  16: std::rt::lang_start_internal
+  17: _main
+   0.250796000s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="permutation"}: cargo::core::compiler::fingerprint: fingerprint error for iris v0.1.0 (/Users/yuhang/server-aided-snarks-1)/Check { test: true }/TargetInner { kind: "bench", name: "permutation", tested: false, harness: false, ..: with_path("/Users/yuhang/server-aided-snarks-1/benches/permutation.rs", Edition2021) }
+   0.250806417s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="permutation"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/yuhang/server-aided-snarks-1/target/debug/.fingerprint/iris-7fc5c2b7fac9bc01/test-bench-permutation`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: std::backtrace::Backtrace::create
+   1: std::backtrace::Backtrace::capture
+   2: cargo_util::paths::read_bytes
+   3: cargo_util::paths::read
+   4: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   5: cargo::core::compiler::fingerprint::prepare_target
+   6: cargo::core::compiler::compile
+   7: <cargo::core::compiler::build_runner::BuildRunner>::compile
+   8: cargo::ops::cargo_compile::compile_ws
+   9: cargo::ops::cargo_compile::compile_with_exec
+  10: cargo::ops::cargo_compile::compile
+  11: cargo::commands::check::exec
+  12: <cargo::cli::Exec>::exec
+  13: cargo::main
+  14: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  15: std::rt::lang_start::<()>::{closure#0}
+  16: std::rt::lang_start_internal
+  17: _main
+    Checking iris v0.1.0 (/Users/yuhang/server-aided-snarks-1)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.93s

@@ -2,8 +2,8 @@ use ark_bn254::Fr;
 use ark_ff::PrimeField;
 use criterion::{criterion_group, criterion_main, Criterion, BenchmarkId, black_box};
 use rand::thread_rng;
-use server_aided_SNARK::emsm::raa_code::TOperator;
-use server_aided_SNARK::emsm::sparse_vec::SparseVector;
+use iris::emsm::raa_code::TOperator;
+use iris::emsm::sparse_vec::SparseVector;
 
 // Bench `into_dense`
 fn bench_into_dense<F: PrimeField>(c: &mut Criterion, noise: SparseVector<F>) {

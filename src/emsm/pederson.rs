@@ -3,6 +3,8 @@ use ark_serialize::{CanonicalDeserialize, CanonicalSerialize};
 use rand::SeedableRng;
 use rand_chacha::ChaCha20Rng;
 use crate::emsm::sparse_vec::SparseVector;
+use sha3::digest::{ExtendableOutput, Update, XofReader};
+use sha3::Shake256;
 
 #[derive(Debug, Clone, CanonicalSerialize, CanonicalDeserialize)]
 pub struct Pedersen<G: CurveGroup> {
@@ -16,8 +18,18 @@ where
     /// Create a new Pedersen commitment instance with `n` generators.
     /// The generators are deterministically derived from the label.
     pub fn new(n: usize) -> Self {
-        // Use a fixed seed for determinism
-        let mut rng = ChaCha20Rng::from_seed([0u8; 32]); // Or derive from a label if needed
+        // Use a default label for determinism while allowing domain separation via new_with_label
+        Self::new_with_label(n, b"iris-emsm-pedersen")
+    }
+
+    /// Same as `new` but allows callers to supply a domain-separated label
+    pub fn new_with_label(n: usize, label: &[u8]) -> Self {
+        // Derive seed from label using SHAKE256 for reproducibility
+        let mut shake = Shake256::default();
+        shake.update(label);
+        let mut seed = [0u8; 32];
+        shake.finalize_xof().read(&mut seed);
+        let mut rng = ChaCha20Rng::from_seed(seed);
 
         // Sample deterministic group elements
         let gens: Vec<G> = (0..n)
@@ -34,9 +46,11 @@ where
     /// Commit to a vector of scalars.
     /// The length of `scalars` must be less than or equal to the number of generators.
     pub fn commit(&self, scalars: &[G::ScalarField]) -> G {
-        debug_assert!(
+        assert!(
             scalars.len() <= self.generators.len(),
-            "Too many scalars for the number of generators"
+            "Too many scalars for the number of generators (scalars: {}, generators: {})",
+            scalars.len(),
+            self.generators.len()
         );
 
         // Only use as many generators as needed
@@ -46,7 +60,7 @@ where
     /// Sparse commitment: computes commitment using only non-zero entries of the sparse vector.
     pub fn commit_sparse(&self, vector: &SparseVector<G::ScalarField>) -> G {
         for (i, _) in vector.entries.iter() {
-            debug_assert!(
+            assert!(
                 *i < self.generators.len(),
                 "Index {} out of bounds for number of generators {}",
                 i,
@@ -54,7 +68,13 @@ where
             );
         }
 
-        debug_assert_eq!(vector.size, self.generators.len());
+        assert_eq!(
+            vector.size,
+            self.generators.len(),
+            "Sparse vector size {} does not match number of generators {}",
+            vector.size,
+            self.generators.len()
+        );
 
         let bases: Vec<G::Affine> = vector.entries.iter().map(|(i, _)| self.generators[*i]).collect();
         let scalars: Vec<G::ScalarField> = vector.entries.iter().map(|(_, s)| *s).collect();

@@ -2,9 +2,9 @@ use criterion::{Criterion, BenchmarkId, criterion_group, criterion_main};
 use rand::thread_rng;
 
 use ark_bn254::Fr as F;
-use server_aided_SNARK::emsm::dual_lpn::{DualLPNInstance};
-use server_aided_SNARK::emsm::raa_code::TOperator;
-use server_aided_SNARK::emsm::sparse_vec::SparseVector;
+use iris::emsm::dual_lpn::{DualLPNInstance};
+use iris::emsm::raa_code::TOperator;
+use iris::emsm::sparse_vec::SparseVector;
 
 fn bench_dual_lpn(c: &mut Criterion) {
     let mut group = c.benchmark_group("dual_lpn");

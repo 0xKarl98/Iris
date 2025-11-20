@@ -8,15 +8,15 @@ use ark_ec::short_weierstrass::{Affine, Projective, SWCurveConfig};
 use ark_relations::r1cs::{ConstraintSystem, ConstraintSystemRef};
 use ark_ff::PrimeField;
 use rand::thread_rng;
-use server_aided_SNARK::emsm::dual_lpn::DualLPNInstance;
-use server_aided_SNARK::emsm::emsm::EmsmPublicParams;
-use server_aided_SNARK::emsm::sparse_vec::SparseVector;
-use server_aided_SNARK::nova::constant_for_curves::{G1Projective, ScalarField, C1, G1};
-use server_aided_SNARK::nova::gadgets::r1cs::{
+use iris::emsm::dual_lpn::DualLPNInstance;
+use iris::emsm::emsm::EmsmPublicParams;
+use iris::emsm::sparse_vec::SparseVector;
+use iris::nova::constant_for_curves::{G1Projective, ScalarField, C1, G1};
+use iris::nova::gadgets::r1cs::{
     R1CSShape, R1CSInstance, R1CSWitness, RelaxedR1CSInstance, RelaxedR1CSWitness,
 };
-use server_aided_SNARK::nova::commitment::CommitmentScheme;
-use server_aided_SNARK::nova::poseidon::PoseidonHash;
+use iris::nova::commitment::CommitmentScheme;
+use iris::nova::poseidon::PoseidonHash;
 use std::thread;
 
 /// Generates a random constraint system

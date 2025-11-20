@@ -677,9 +677,12 @@ pub(crate) mod tests {
         const NUM_WITNESS: usize = 1;
         const NUM_PUBLIC: usize = 2;
 
-        let pp = PedersenCommitment::<G>::setup(NUM_WITNESS, b"test", &());
-
         let shape = R1CSShape::<G>::new(NUM_CONSTRAINTS, NUM_WITNESS, NUM_PUBLIC, &a, &a, &a)?;
+        let pp = PedersenCommitment::<G>::setup(
+            core::cmp::max(shape.num_constraints, shape.num_vars),
+            b"test",
+            &(),
+        );
         let instance = RelaxedR1CSInstance::<G, PedersenCommitment<G>>::new(&shape);
         let witness = RelaxedR1CSWitness::<G>::zero(&shape);
 
@@ -724,8 +727,12 @@ pub(crate) mod tests {
         const NUM_WITNESS: usize = 4;
         const NUM_PUBLIC: usize = 2;
 
-        let pp = PedersenCommitment::<G>::setup(NUM_WITNESS, b"test", &());
         let shape = R1CSShape::<G>::new(NUM_CONSTRAINTS, NUM_WITNESS, NUM_PUBLIC, &a, &b, &c)?;
+        let pp = PedersenCommitment::<G>::setup(
+            core::cmp::max(shape.num_constraints, shape.num_vars),
+            b"test",
+            &(),
+        );
         let X = to_field_elements::<G>(&[1, 35]);
         let W = to_field_elements::<G>(&[3, 9, 27, 30]);
         let commitment_W = PedersenCommitment::<G>::commit(&pp, &W);
@@ -782,8 +789,12 @@ pub(crate) mod tests {
         const NUM_WITNESS: usize = 4;
         const NUM_PUBLIC: usize = 2;
 
-        let pp = PedersenCommitment::<G>::setup(NUM_WITNESS, b"test", &());
         let shape = R1CSShape::<G>::new(NUM_CONSTRAINTS, NUM_WITNESS, NUM_PUBLIC, &a, &b, &c)?;
+        let pp = PedersenCommitment::<G>::setup(
+            core::cmp::max(shape.num_constraints, shape.num_vars),
+            b"test",
+            &(),
+        );
 
         let X = to_field_elements::<G>(&[1, 35]);
         let W = to_field_elements::<G>(&[3, 9, 27, 30]);
@@ -816,8 +827,12 @@ pub(crate) mod tests {
         const NUM_PUBLIC: usize = 2;
         const r: Scalar = Scalar::ONE;
 
-        let pp = PedersenCommitment::<G>::setup(NUM_WITNESS, b"test", &());
         let shape = R1CSShape::<G>::new(NUM_CONSTRAINTS, NUM_WITNESS, NUM_PUBLIC, &a, &b, &c)?;
+        let pp = PedersenCommitment::<G>::setup(
+            core::cmp::max(shape.num_constraints, shape.num_vars),
+            b"test",
+            &(),
+        );
 
         let X = to_field_elements::<G>(&[1, 35]);
         let W = to_field_elements::<G>(&[3, 9, 27, 30]);
@@ -861,8 +876,12 @@ pub(crate) mod tests {
         const NUM_PUBLIC: usize = 2;
         const r: Scalar = Scalar::ONE;
 
-        let pp = PedersenCommitment::<G>::setup(NUM_WITNESS, b"test", &());
         let shape = R1CSShape::<G>::new(NUM_CONSTRAINTS, NUM_WITNESS, NUM_PUBLIC, &a, &b, &c)?;
+        let pp = PedersenCommitment::<G>::setup(
+            core::cmp::max(shape.num_constraints, shape.num_vars),
+            b"test",
+            &(),
+        );
 
         let X = to_field_elements::<G>(&[1, 35]);
         let W = to_field_elements::<G>(&[3, 9, 27, 30]);
@@ -905,8 +924,13 @@ pub(crate) mod tests {
         const NUM_WITNESS: usize = 4;
         const NUM_PUBLIC: usize = 2;
 
-        let pp = PedersenCommitment::<G>::setup(NUM_WITNESS, b"test", &());
-        let shape = R1CSShape::<G>::new(NUM_CONSTRAINTS, NUM_WITNESS, NUM_PUBLIC, &a, &b, &c).unwrap();
+        let shape =
+            R1CSShape::<G>::new(NUM_CONSTRAINTS, NUM_WITNESS, NUM_PUBLIC, &a, &b, &c).unwrap();
+        let pp = PedersenCommitment::<G>::setup(
+            core::cmp::max(shape.num_constraints, shape.num_vars),
+            b"test",
+            &(),
+        );
 
         let X = to_field_elements::<G>(&[1, 35]);
         let W = to_field_elements::<G>(&[3, 9, 27, 30]);

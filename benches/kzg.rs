@@ -4,8 +4,8 @@ use ark_std::{test_rng, UniformRand};
 use criterion::{criterion_group, criterion_main, BenchmarkId, Criterion};
 use rand::Rng;
 
-use server_aided_SNARK::pcs::kzg::*;
-use server_aided_SNARK::nova::constant_for_curves::{E, ScalarField};
+use iris::pcs::kzg::*;
+use iris::nova::constant_for_curves::{E, ScalarField};
 
 type Poly = DensePolynomial<ScalarField>;
 

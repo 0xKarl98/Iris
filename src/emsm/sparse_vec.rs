@@ -26,6 +26,14 @@ impl<F: PrimeField> SparseVector<F> {
     }
 
     pub fn error_vec<R: Rng + ?Sized>(size: usize, non_zeros: usize, rng: &mut R) -> Self {
+        assert!(non_zeros > 0, "non_zeros must be > 0");
+        assert!(
+            non_zeros <= size,
+            "non_zeros ({}) must be <= size ({})",
+            non_zeros,
+            size
+        );
+
         let chunk_size = size / non_zeros;
         let mut entries = Vec::with_capacity(non_zeros);
 

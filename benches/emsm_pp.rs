@@ -1,8 +1,8 @@
 use ark_std::UniformRand;
 use criterion::{criterion_group, criterion_main, Criterion, BenchmarkId, black_box};
 use rand::thread_rng;
-use server_aided_SNARK::emsm::emsm::EmsmPublicParams;
-use server_aided_SNARK::emsm::pederson::Pedersen;
+use iris::emsm::emsm::EmsmPublicParams;
+use iris::emsm::pederson::Pedersen;
 
 type F = ark_bn254::Fr;
 type G1Projective = ark_bn254::G1Projective;

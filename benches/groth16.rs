@@ -6,22 +6,22 @@ use ark_relations::r1cs::{ConstraintSystemRef, ConstraintSystem, OptimizationGoa
 use ark_r1cs_std::alloc::AllocVar;
 use ark_r1cs_std::fields::fp::FpVar;
 use ark_std::{test_rng, rand::SeedableRng, cfg_into_iter, cfg_iter};
-use server_aided_SNARK::groth16::{Groth16};
-use server_aided_SNARK::groth16::r1cs_to_qap::{LibsnarkReduction, R1CSToQAP};
+use iris::groth16::{Groth16};
+use iris::groth16::r1cs_to_qap::{LibsnarkReduction, R1CSToQAP};
 use ark_poly::GeneralEvaluationDomain;
 use std::ops::{Add, Mul};
 use std::marker::PhantomData;
 use ark_crypto_primitives::snark::CircuitSpecificSetupSNARK;
 use ark_ec::bn::Bn;
-use server_aided_SNARK::nova::constant_for_curves::{G1Affine, G1Projective, ScalarField};
+use iris::nova::constant_for_curves::{G1Affine, G1Projective, ScalarField};
 use ark_std::rand::RngCore;
 use rand::thread_rng;
 use rayon::iter::IntoParallelIterator;
 use rayon::iter::ParallelIterator;
 use rayon::iter::IntoParallelRefIterator;
-use server_aided_SNARK::emsm::dual_lpn::DualLPNInstance;
-use server_aided_SNARK::emsm::emsm::EmsmPublicParams;
-use server_aided_SNARK::emsm::sparse_vec::SparseVector;
+use iris::emsm::dual_lpn::DualLPNInstance;
+use iris::emsm::emsm::EmsmPublicParams;
+use iris::emsm::sparse_vec::SparseVector;
 
 pub fn cast_field<Fr, Fq>(first_field: Fr) -> Fq
 where

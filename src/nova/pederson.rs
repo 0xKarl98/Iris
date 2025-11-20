@@ -4,6 +4,7 @@ use ark_ec::{CurveGroup, ScalarMul, VariableBaseMSM};
 use ark_serialize::{CanonicalDeserialize, CanonicalSerialize};
 use ark_std::rand::SeedableRng;
 use sha3::digest::{ExtendableOutput, Update, XofReader};
+use sha2::{Digest as ShaDigest, Sha256};
 
 use crate::nova::commitment::{CommitmentScheme, Len};
 
@@ -67,6 +68,28 @@ where
         )
             .entered();
 
-        VariableBaseMSM::msm_unchecked(bases, scalars)
+        assert!(
+            bases.len() >= scalars.len(),
+            "pedersen::commit called with too many scalars for the number of generators (scalars: {}, bases: {})",
+            scalars.len(),
+            bases.len()
+        );
+
+        VariableBaseMSM::msm_unchecked(&bases[..scalars.len()], scalars)
     }
+}
+
+/// Compute a hash of the public parameters for out-of-band verification.
+pub fn pedersen_pp_digest<G>(pp: &[G::MulBase]) -> [u8; 32]
+where
+    G: CurveGroup,
+    G::MulBase: CanonicalSerialize,
+{
+    let mut h = Sha256::new();
+    for base in pp {
+        let mut buf = vec![];
+        base.serialize_compressed(&mut buf).expect("serialize base");
+        ShaDigest::update(&mut h, &buf);
+    }
+    h.finalize().into()
 }

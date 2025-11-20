@@ -1,5 +1,5 @@
 [package]
-name = "server-aided-SNARK"
+name = "iris"
 version = "0.1.0"
 edition = "2021"
 
@@ -49,10 +49,12 @@ ark-grumpkin = { git = "https://github.com/arkworks-rs/curves/", rev = "8c0256a"
 ark-bls12-381 = { git = "https://github.com/arkworks-rs/curves/", rev = "3fded1f" }
 
 [features]
-default = ["parallel"]
+default = ["std", "parallel"]
 extensive_sanity_checks = []
 profile = []
 bench = []
+r1cs = []
+std = []
 
 parallel = [
     "ark-std/parallel",
@@ -111,4 +113,3 @@ name = "permutation"
 [[bench]]
 harness = false
 name = "f_fold"
-

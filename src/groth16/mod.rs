@@ -1,7 +1,6 @@
 //! An implementation of the [`Groth16`] zkSNARK.
 //!
 //! [`Groth16`]: https://eprint.iacr.org/2016/260.pdf
-#![cfg_attr(not(feature = "std"), no_std)]
 #![allow(clippy::many_single_char_names, clippy::op_ref)]
 
 
