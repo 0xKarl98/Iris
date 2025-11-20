@@ -1,6 +1,6 @@
 # Iris
 
-A fork of [server-aided-snarks](https://github.com/0xKarl98/server-aided-snarks), focused on server-aided SNARK/Nova with EMSM/LPN-masked outsourced MSM.
+A fork of [server-aided-snarks](https://github.com/h-hafezi/server-aided-snarks), focused on server-aided SNARK/Nova with EMSM/LPN-masked outsourced MSM.
 
 ## What changed
 - Renamed the crate to `iris`, added `std`/`r1cs` features, removed invalid no_std use.
