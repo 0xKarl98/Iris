@@ -4,355 +4,244 @@ Check that the patched package version and available features are compatible
 with the dependency requirements. If the patch has a different version from
 what is locked in the Cargo.lock file, run `cargo update` to use the new
 version. This may also occur with an optional dependency that is not enabled.
-   0.221878500s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="iris"}: cargo::core::compiler::fingerprint: fingerprint error for iris v0.1.0 (/Users/yuhang/server-aided-snarks-1)/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("iris", ["lib"], "/Users/yuhang/server-aided-snarks-1/src/lib.rs", Edition2021) }
-   0.221911458s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="iris"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/yuhang/server-aided-snarks-1/target/debug/.fingerprint/iris-73b903f9757a4c31/lib-iris`
-
-Caused by:
-    No such file or directory (os error 2)
-
-Stack backtrace:
-   0: std::backtrace::Backtrace::create
-   1: std::backtrace::Backtrace::capture
-   2: cargo_util::paths::read_bytes
-   3: cargo_util::paths::read
-   4: cargo::core::compiler::fingerprint::_compare_old_fingerprint
-   5: cargo::core::compiler::fingerprint::prepare_target
-   6: cargo::core::compiler::compile
-   7: <cargo::core::compiler::build_runner::BuildRunner>::compile
-   8: cargo::ops::cargo_compile::compile_ws
-   9: cargo::ops::cargo_compile::compile_with_exec
-  10: cargo::ops::cargo_compile::compile
-  11: cargo::commands::check::exec
-  12: <cargo::cli::Exec>::exec
-  13: cargo::main
-  14: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
-  15: std::rt::lang_start::<()>::{closure#0}
-  16: std::rt::lang_start_internal
-  17: _main
-   0.235711250s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="iris"}: cargo::core::compiler::fingerprint: fingerprint error for iris v0.1.0 (/Users/yuhang/server-aided-snarks-1)/Check { test: true }/TargetInner { name_inferred: true, ..: lib_target("iris", ["lib"], "/Users/yuhang/server-aided-snarks-1/src/lib.rs", Edition2021) }
-   0.235725500s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="iris"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/yuhang/server-aided-snarks-1/target/debug/.fingerprint/iris-dd0de392ce4aafaa/test-lib-iris`
-
-Caused by:
-    No such file or directory (os error 2)
-
-Stack backtrace:
-   0: std::backtrace::Backtrace::create
-   1: std::backtrace::Backtrace::capture
-   2: cargo_util::paths::read_bytes
-   3: cargo_util::paths::read
-   4: cargo::core::compiler::fingerprint::_compare_old_fingerprint
-   5: cargo::core::compiler::fingerprint::prepare_target
-   6: cargo::core::compiler::compile
-   7: <cargo::core::compiler::build_runner::BuildRunner>::compile
-   8: cargo::ops::cargo_compile::compile_ws
-   9: cargo::ops::cargo_compile::compile_with_exec
-  10: cargo::ops::cargo_compile::compile
-  11: cargo::commands::check::exec
-  12: <cargo::cli::Exec>::exec
-  13: cargo::main
-  14: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
-  15: std::rt::lang_start::<()>::{closure#0}
-  16: std::rt::lang_start_internal
-  17: _main
-   0.236460208s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="accumulate"}: cargo::core::compiler::fingerprint: fingerprint error for iris v0.1.0 (/Users/yuhang/server-aided-snarks-1)/Check { test: true }/TargetInner { kind: "bench", name: "accumulate", tested: false, harness: false, ..: with_path("/Users/yuhang/server-aided-snarks-1/benches/accumulate.rs", Edition2021) }
-   0.236466250s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="accumulate"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/yuhang/server-aided-snarks-1/target/debug/.fingerprint/iris-5c0bf9c65ffd495c/test-bench-accumulate`
-
-Caused by:
-    No such file or directory (os error 2)
-
-Stack backtrace:
-   0: std::backtrace::Backtrace::create
-   1: std::backtrace::Backtrace::capture
-   2: cargo_util::paths::read_bytes
-   3: cargo_util::paths::read
-   4: cargo::core::compiler::fingerprint::_compare_old_fingerprint
-   5: cargo::core::compiler::fingerprint::prepare_target
-   6: cargo::core::compiler::compile
-   7: <cargo::core::compiler::build_runner::BuildRunner>::compile
-   8: cargo::ops::cargo_compile::compile_ws
-   9: cargo::ops::cargo_compile::compile_with_exec
-  10: cargo::ops::cargo_compile::compile
-  11: cargo::commands::check::exec
-  12: <cargo::cli::Exec>::exec
-  13: cargo::main
-  14: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
-  15: std::rt::lang_start::<()>::{closure#0}
-  16: std::rt::lang_start_internal
-  17: _main
-   0.237533750s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="dual_lpn"}: cargo::core::compiler::fingerprint: fingerprint error for iris v0.1.0 (/Users/yuhang/server-aided-snarks-1)/Check { test: true }/TargetInner { kind: "bench", name: "dual_lpn", tested: false, harness: false, ..: with_path("/Users/yuhang/server-aided-snarks-1/benches/dual_lpn.rs", Edition2021) }
-   0.237549208s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="dual_lpn"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/yuhang/server-aided-snarks-1/target/debug/.fingerprint/iris-8ef58ea48e539aad/test-bench-dual_lpn`
-
-Caused by:
-    No such file or directory (os error 2)
-
-Stack backtrace:
-   0: std::backtrace::Backtrace::create
-   1: std::backtrace::Backtrace::capture
-   2: cargo_util::paths::read_bytes
-   3: cargo_util::paths::read
-   4: cargo::core::compiler::fingerprint::_compare_old_fingerprint
-   5: cargo::core::compiler::fingerprint::prepare_target
-   6: cargo::core::compiler::compile
-   7: <cargo::core::compiler::build_runner::BuildRunner>::compile
-   8: cargo::ops::cargo_compile::compile_ws
-   9: cargo::ops::cargo_compile::compile_with_exec
-  10: cargo::ops::cargo_compile::compile
-  11: cargo::commands::check::exec
-  12: <cargo::cli::Exec>::exec
-  13: cargo::main
-  14: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
-  15: std::rt::lang_start::<()>::{closure#0}
-  16: std::rt::lang_start_internal
-  17: _main
-   0.238918458s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="dual_steps"}: cargo::core::compiler::fingerprint: fingerprint error for iris v0.1.0 (/Users/yuhang/server-aided-snarks-1)/Check { test: true }/TargetInner { kind: "bench", name: "dual_steps", tested: false, harness: false, ..: with_path("/Users/yuhang/server-aided-snarks-1/benches/dual_steps.rs", Edition2021) }
-   0.238935417s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="dual_steps"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/yuhang/server-aided-snarks-1/target/debug/.fingerprint/iris-b81887f73c9e34d9/test-bench-dual_steps`
-
-Caused by:
-    No such file or directory (os error 2)
-
-Stack backtrace:
-   0: std::backtrace::Backtrace::create
-   1: std::backtrace::Backtrace::capture
-   2: cargo_util::paths::read_bytes
-   3: cargo_util::paths::read
-   4: cargo::core::compiler::fingerprint::_compare_old_fingerprint
-   5: cargo::core::compiler::fingerprint::prepare_target
-   6: cargo::core::compiler::compile
-   7: <cargo::core::compiler::build_runner::BuildRunner>::compile
-   8: cargo::ops::cargo_compile::compile_ws
-   9: cargo::ops::cargo_compile::compile_with_exec
-  10: cargo::ops::cargo_compile::compile
-  11: cargo::commands::check::exec
-  12: <cargo::cli::Exec>::exec
-  13: cargo::main
-  14: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
-  15: std::rt::lang_start::<()>::{closure#0}
-  16: std::rt::lang_start_internal
-  17: _main
-   0.240232417s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="emsm"}: cargo::core::compiler::fingerprint: fingerprint error for iris v0.1.0 (/Users/yuhang/server-aided-snarks-1)/Check { test: true }/TargetInner { kind: "bench", name: "emsm", tested: false, harness: false, ..: with_path("/Users/yuhang/server-aided-snarks-1/benches/emsm.rs", Edition2021) }
-   0.240247583s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="emsm"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/yuhang/server-aided-snarks-1/target/debug/.fingerprint/iris-aa022f53b46ddb32/test-bench-emsm`
-
-Caused by:
-    No such file or directory (os error 2)
-
-Stack backtrace:
-   0: std::backtrace::Backtrace::create
-   1: std::backtrace::Backtrace::capture
-   2: cargo_util::paths::read_bytes
-   3: cargo_util::paths::read
-   4: cargo::core::compiler::fingerprint::_compare_old_fingerprint
-   5: cargo::core::compiler::fingerprint::prepare_target
-   6: cargo::core::compiler::compile
-   7: <cargo::core::compiler::build_runner::BuildRunner>::compile
-   8: cargo::ops::cargo_compile::compile_ws
-   9: cargo::ops::cargo_compile::compile_with_exec
-  10: cargo::ops::cargo_compile::compile
-  11: cargo::commands::check::exec
-  12: <cargo::cli::Exec>::exec
-  13: cargo::main
-  14: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
-  15: std::rt::lang_start::<()>::{closure#0}
-  16: std::rt::lang_start_internal
-  17: _main
-   0.241615208s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="emsm_pp"}: cargo::core::compiler::fingerprint: fingerprint error for iris v0.1.0 (/Users/yuhang/server-aided-snarks-1)/Check { test: true }/TargetInner { kind: "bench", name: "emsm_pp", tested: false, harness: false, ..: with_path("/Users/yuhang/server-aided-snarks-1/benches/emsm_pp.rs", Edition2021) }
-   0.241630875s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="emsm_pp"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/yuhang/server-aided-snarks-1/target/debug/.fingerprint/iris-8e1b80a792beb9cf/test-bench-emsm_pp`
-
-Caused by:
-    No such file or directory (os error 2)
-
-Stack backtrace:
-   0: std::backtrace::Backtrace::create
-   1: std::backtrace::Backtrace::capture
-   2: cargo_util::paths::read_bytes
-   3: cargo_util::paths::read
-   4: cargo::core::compiler::fingerprint::_compare_old_fingerprint
-   5: cargo::core::compiler::fingerprint::prepare_target
-   6: cargo::core::compiler::compile
-   7: <cargo::core::compiler::build_runner::BuildRunner>::compile
-   8: cargo::ops::cargo_compile::compile_ws
-   9: cargo::ops::cargo_compile::compile_with_exec
-  10: cargo::ops::cargo_compile::compile
-  11: cargo::commands::check::exec
-  12: <cargo::cli::Exec>::exec
-  13: cargo::main
-  14: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
-  15: std::rt::lang_start::<()>::{closure#0}
-  16: std::rt::lang_start_internal
-  17: _main
-   0.242932042s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="f_fold"}: cargo::core::compiler::fingerprint: fingerprint error for iris v0.1.0 (/Users/yuhang/server-aided-snarks-1)/Check { test: true }/TargetInner { kind: "bench", name: "f_fold", tested: false, harness: false, ..: with_path("/Users/yuhang/server-aided-snarks-1/benches/f_fold.rs", Edition2021) }
-   0.242943667s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="f_fold"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/yuhang/server-aided-snarks-1/target/debug/.fingerprint/iris-938bf7643af553bc/test-bench-f_fold`
-
-Caused by:
-    No such file or directory (os error 2)
-
-Stack backtrace:
-   0: std::backtrace::Backtrace::create
-   1: std::backtrace::Backtrace::capture
-   2: cargo_util::paths::read_bytes
-   3: cargo_util::paths::read
-   4: cargo::core::compiler::fingerprint::_compare_old_fingerprint
-   5: cargo::core::compiler::fingerprint::prepare_target
-   6: cargo::core::compiler::compile
-   7: <cargo::core::compiler::build_runner::BuildRunner>::compile
-   8: cargo::ops::cargo_compile::compile_ws
-   9: cargo::ops::cargo_compile::compile_with_exec
-  10: cargo::ops::cargo_compile::compile
-  11: cargo::commands::check::exec
-  12: <cargo::cli::Exec>::exec
-  13: cargo::main
-  14: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
-  15: std::rt::lang_start::<()>::{closure#0}
-  16: std::rt::lang_start_internal
-  17: _main
-   0.244302875s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="groth16"}: cargo::core::compiler::fingerprint: fingerprint error for iris v0.1.0 (/Users/yuhang/server-aided-snarks-1)/Check { test: true }/TargetInner { kind: "bench", name: "groth16", tested: false, harness: false, ..: with_path("/Users/yuhang/server-aided-snarks-1/benches/groth16.rs", Edition2021) }
-   0.244317042s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="groth16"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/yuhang/server-aided-snarks-1/target/debug/.fingerprint/iris-8dadd2da068a74b8/test-bench-groth16`
-
-Caused by:
-    No such file or directory (os error 2)
-
-Stack backtrace:
-   0: std::backtrace::Backtrace::create
-   1: std::backtrace::Backtrace::capture
-   2: cargo_util::paths::read_bytes
-   3: cargo_util::paths::read
-   4: cargo::core::compiler::fingerprint::_compare_old_fingerprint
-   5: cargo::core::compiler::fingerprint::prepare_target
-   6: cargo::core::compiler::compile
-   7: <cargo::core::compiler::build_runner::BuildRunner>::compile
-   8: cargo::ops::cargo_compile::compile_ws
-   9: cargo::ops::cargo_compile::compile_with_exec
-  10: cargo::ops::cargo_compile::compile
-  11: cargo::commands::check::exec
-  12: <cargo::cli::Exec>::exec
-  13: cargo::main
-  14: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
-  15: std::rt::lang_start::<()>::{closure#0}
-  16: std::rt::lang_start_internal
-  17: _main
-   0.245611292s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="kzg"}: cargo::core::compiler::fingerprint: fingerprint error for iris v0.1.0 (/Users/yuhang/server-aided-snarks-1)/Check { test: true }/TargetInner { kind: "bench", name: "kzg", tested: false, harness: false, ..: with_path("/Users/yuhang/server-aided-snarks-1/benches/kzg.rs", Edition2021) }
-   0.245624750s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="kzg"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/yuhang/server-aided-snarks-1/target/debug/.fingerprint/iris-b5b277bef95ffcfd/test-bench-kzg`
-
-Caused by:
-    No such file or directory (os error 2)
-
-Stack backtrace:
-   0: std::backtrace::Backtrace::create
-   1: std::backtrace::Backtrace::capture
-   2: cargo_util::paths::read_bytes
-   3: cargo_util::paths::read
-   4: cargo::core::compiler::fingerprint::_compare_old_fingerprint
-   5: cargo::core::compiler::fingerprint::prepare_target
-   6: cargo::core::compiler::compile
-   7: <cargo::core::compiler::build_runner::BuildRunner>::compile
-   8: cargo::ops::cargo_compile::compile_ws
-   9: cargo::ops::cargo_compile::compile_with_exec
-  10: cargo::ops::cargo_compile::compile
-  11: cargo::commands::check::exec
-  12: <cargo::cli::Exec>::exec
-  13: cargo::main
-  14: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
-  15: std::rt::lang_start::<()>::{closure#0}
-  16: std::rt::lang_start_internal
-  17: _main
-   0.247033208s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="malicious_emsm"}: cargo::core::compiler::fingerprint: fingerprint error for iris v0.1.0 (/Users/yuhang/server-aided-snarks-1)/Check { test: true }/TargetInner { kind: "bench", name: "malicious_emsm", tested: false, harness: false, ..: with_path("/Users/yuhang/server-aided-snarks-1/benches/malicious_emsm.rs", Edition2021) }
-   0.247045792s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="malicious_emsm"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/yuhang/server-aided-snarks-1/target/debug/.fingerprint/iris-d5a7d08f9ef96a99/test-bench-malicious_emsm`
-
-Caused by:
-    No such file or directory (os error 2)
-
-Stack backtrace:
-   0: std::backtrace::Backtrace::create
-   1: std::backtrace::Backtrace::capture
-   2: cargo_util::paths::read_bytes
-   3: cargo_util::paths::read
-   4: cargo::core::compiler::fingerprint::_compare_old_fingerprint
-   5: cargo::core::compiler::fingerprint::prepare_target
-   6: cargo::core::compiler::compile
-   7: <cargo::core::compiler::build_runner::BuildRunner>::compile
-   8: cargo::ops::cargo_compile::compile_ws
-   9: cargo::ops::cargo_compile::compile_with_exec
-  10: cargo::ops::cargo_compile::compile
-  11: cargo::commands::check::exec
-  12: <cargo::cli::Exec>::exec
-  13: cargo::main
-  14: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
-  15: std::rt::lang_start::<()>::{closure#0}
-  16: std::rt::lang_start_internal
-  17: _main
-   0.248289833s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="msm"}: cargo::core::compiler::fingerprint: fingerprint error for iris v0.1.0 (/Users/yuhang/server-aided-snarks-1)/Check { test: true }/TargetInner { kind: "bench", name: "msm", tested: false, harness: false, ..: with_path("/Users/yuhang/server-aided-snarks-1/benches/msm.rs", Edition2021) }
-   0.248301958s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="msm"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/yuhang/server-aided-snarks-1/target/debug/.fingerprint/iris-38a7a6d448bf71ed/test-bench-msm`
-
-Caused by:
-    No such file or directory (os error 2)
-
-Stack backtrace:
-   0: std::backtrace::Backtrace::create
-   1: std::backtrace::Backtrace::capture
-   2: cargo_util::paths::read_bytes
-   3: cargo_util::paths::read
-   4: cargo::core::compiler::fingerprint::_compare_old_fingerprint
-   5: cargo::core::compiler::fingerprint::prepare_target
-   6: cargo::core::compiler::compile
-   7: <cargo::core::compiler::build_runner::BuildRunner>::compile
-   8: cargo::ops::cargo_compile::compile_ws
-   9: cargo::ops::cargo_compile::compile_with_exec
-  10: cargo::ops::cargo_compile::compile
-  11: cargo::commands::check::exec
-  12: <cargo::cli::Exec>::exec
-  13: cargo::main
-  14: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
-  15: std::rt::lang_start::<()>::{closure#0}
-  16: std::rt::lang_start_internal
-  17: _main
-   0.249551750s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="nova"}: cargo::core::compiler::fingerprint: fingerprint error for iris v0.1.0 (/Users/yuhang/server-aided-snarks-1)/Check { test: true }/TargetInner { kind: "bench", name: "nova", tested: false, harness: false, ..: with_path("/Users/yuhang/server-aided-snarks-1/benches/nova.rs", Edition2021) }
-   0.249563750s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="nova"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/yuhang/server-aided-snarks-1/target/debug/.fingerprint/iris-06a21560b58bc20a/test-bench-nova`
-
-Caused by:
-    No such file or directory (os error 2)
-
-Stack backtrace:
-   0: std::backtrace::Backtrace::create
-   1: std::backtrace::Backtrace::capture
-   2: cargo_util::paths::read_bytes
-   3: cargo_util::paths::read
-   4: cargo::core::compiler::fingerprint::_compare_old_fingerprint
-   5: cargo::core::compiler::fingerprint::prepare_target
-   6: cargo::core::compiler::compile
-   7: <cargo::core::compiler::build_runner::BuildRunner>::compile
-   8: cargo::ops::cargo_compile::compile_ws
-   9: cargo::ops::cargo_compile::compile_with_exec
-  10: cargo::ops::cargo_compile::compile
-  11: cargo::commands::check::exec
-  12: <cargo::cli::Exec>::exec
-  13: cargo::main
-  14: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
-  15: std::rt::lang_start::<()>::{closure#0}
-  16: std::rt::lang_start_internal
-  17: _main
-   0.250796000s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="permutation"}: cargo::core::compiler::fingerprint: fingerprint error for iris v0.1.0 (/Users/yuhang/server-aided-snarks-1)/Check { test: true }/TargetInner { kind: "bench", name: "permutation", tested: false, harness: false, ..: with_path("/Users/yuhang/server-aided-snarks-1/benches/permutation.rs", Edition2021) }
-   0.250806417s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/server-aided-snarks-1) target="permutation"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/yuhang/server-aided-snarks-1/target/debug/.fingerprint/iris-7fc5c2b7fac9bc01/test-bench-permutation`
-
-Caused by:
-    No such file or directory (os error 2)
-
-Stack backtrace:
-   0: std::backtrace::Backtrace::create
-   1: std::backtrace::Backtrace::capture
-   2: cargo_util::paths::read_bytes
-   3: cargo_util::paths::read
-   4: cargo::core::compiler::fingerprint::_compare_old_fingerprint
-   5: cargo::core::compiler::fingerprint::prepare_target
-   6: cargo::core::compiler::compile
-   7: <cargo::core::compiler::build_runner::BuildRunner>::compile
-   8: cargo::ops::cargo_compile::compile_ws
-   9: cargo::ops::cargo_compile::compile_with_exec
-  10: cargo::ops::cargo_compile::compile
-  11: cargo::commands::check::exec
-  12: <cargo::cli::Exec>::exec
-  13: cargo::main
-  14: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
-  15: std::rt::lang_start::<()>::{closure#0}
-  16: std::rt::lang_start_internal
-  17: _main
-    Checking iris v0.1.0 (/Users/yuhang/server-aided-snarks-1)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.93s
+   0.145769375s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="iris"}: cargo::core::compiler::fingerprint: dependency on `build_script_build` is newer than we are 1763644858.866387539s > 1763644850.624181230s "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/num-traits-0.2.19"
+   0.145968250s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="iris"}: cargo::core::compiler::fingerprint: dependency on `build_script_build` is newer than we are 1763644857.783100613s > 1763644850.520580830s "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/libc-0.2.177"
+   0.146146417s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="iris"}: cargo::core::compiler::fingerprint: dependency on `zerocopy_derive` is newer than we are 1763644866.207782298s > 1763644851.091341017s "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/zerocopy-0.8.27"
+   0.147992708s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="iris"}: cargo::core::compiler::fingerprint: dependency on `crossbeam_utils` is newer than we are 1763644850.413851181s > 1763644850.405859958s "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/crossbeam-epoch-0.9.18"
+   0.148191292s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="iris"}: cargo::core::compiler::fingerprint: dependency on `build_script_build` is newer than we are 1763644857.782951907s > 1763644850.730028974s "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/rayon-core-1.13.0"
+   0.149166083s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="iris"}: cargo::core::compiler::fingerprint: dependency on `typenum` is newer than we are 1763644851.051580025s > 1763644850.429550464s "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/generic-array-0.14.7"
+   0.149179875s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="iris"}: cargo::core::compiler::fingerprint: dependency on `typenum` is newer than we are 1763644851.051580025s > 1763644850.413969888s "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/crypto-common-0.1.7"
+   0.149319250s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="iris"}: cargo::core::compiler::fingerprint: dependency on `ark_serialize_derive` is newer than we are 1763644865.041398881s > 1763644850.113887667s "/Users/yuhang/.cargo/git/checkouts/algebra-5142117e1244ae01/2a80c54/serialize"
+   0.149992958s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="iris"}: cargo::core::compiler::fingerprint: dependency on `zeroize_derive` is newer than we are 1763644865.524904081s > 1763644851.131473836s "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/zeroize-1.8.2"
+   0.150223958s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="iris"}: cargo::core::compiler::fingerprint: dependency on `build_script_build` is newer than we are 1763644858.856544550s > 1763644849.932436097s "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/ahash-0.8.12"
+   0.150951000s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="iris"}: cargo::core::compiler::fingerprint: dependency on `tracing_attributes` is newer than we are 1763644866.177587629s > 1763644851.008132168s "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/tracing-0.1.41"
+   0.151014792s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="iris"}: cargo::core::compiler::fingerprint: dependency on `tracing_subscriber` is newer than we are 1763644851.038989033s > 1763644850.110754502s "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/ark-relations-0.4.0"
+   0.151368167s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="iris"}: cargo::core::compiler::fingerprint: dependency on `build_script_build` is newer than we are 1763644857.790758799s > 1763644850.883368519s "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/serde_core-1.0.228"
+   0.151403000s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="iris"}: cargo::core::compiler::fingerprint: dependency on `serde_derive` is newer than we are 1763644867.241251461s > 1763644850.841945259s "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/serde-1.0.228"
+   0.152826833s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="iris"}: cargo::core::compiler::fingerprint: dependency on `clap_lex` is newer than we are 1763644850.221347929s > 1763644850.220242570s "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/clap_builder-4.5.53"
+   0.153097458s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="iris"}: cargo::core::compiler::fingerprint: dependency on `itertools` is newer than we are 1763644850.473140152s > 1763644850.394390783s "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/criterion-plot-0.5.0"
+   0.153967542s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="iris"}: cargo::core::compiler::fingerprint: dependency on `regex_syntax` is newer than we are 1763644850.799577595s > 1763644850.754368762s "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/regex-automata-0.4.13"
+   0.154921250s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="iris"}: cargo::core::compiler::fingerprint: dependency on `crossbeam_utils` is newer than we are 1763644850.413851181s > 1763644850.395671932s "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/crossbeam-channel-0.5.15"
+   0.154931333s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="iris"}: cargo::core::compiler::fingerprint: dependency on `crossbeam_utils` is newer than we are 1763644850.413851181s > 1763644850.406209328s "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/crossbeam-queue-0.3.12"
+   0.155562375s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="iris"}: cargo::core::compiler::fingerprint: fingerprint dirty for iris v0.1.0 (/Users/yuhang/Iris)/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("iris", ["lib"], "/Users/yuhang/Iris/src/lib.rs", Edition2021) }
+   0.155952375s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="iris"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "bincode" })
+   0.158290625s  INFO prepare_target{force=false package_id=ark-bls12-381 v0.4.0 (https://github.com/arkworks-rs/curves/?rev=3fded1f#3fded1fb) target="ark_bls12_381"}: cargo::core::compiler::fingerprint: fingerprint dirty for ark-bls12-381 v0.4.0 (https://github.com/arkworks-rs/curves/?rev=3fded1f#3fded1fb)/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("ark_bls12_381", ["lib"], "/Users/yuhang/.cargo/git/checkouts/curves-3037586c66aa3ff4/3fded1f/bls12_381/src/lib.rs", Edition2021) }
+   0.158310125s  INFO prepare_target{force=false package_id=ark-bls12-381 v0.4.0 (https://github.com/arkworks-rs/curves/?rev=3fded1f#3fded1fb) target="ark_bls12_381"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "ark_serialize" })
+   0.159765458s  INFO prepare_target{force=false package_id=ark-ec v0.4.2 (https://github.com/arkworks-rs/algebra/?rev=2a80c54#2a80c546) target="ark_ec"}: cargo::core::compiler::fingerprint: fingerprint dirty for ark-ec v0.4.2 (https://github.com/arkworks-rs/algebra/?rev=2a80c54#2a80c546)/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("ark_ec", ["lib"], "/Users/yuhang/.cargo/git/checkouts/algebra-5142117e1244ae01/2a80c54/ec/src/lib.rs", Edition2021) }
+   0.159773375s  INFO prepare_target{force=false package_id=ark-ec v0.4.2 (https://github.com/arkworks-rs/algebra/?rev=2a80c54#2a80c546) target="ark_ec"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "ark_serialize" })
+   0.160387542s  INFO prepare_target{force=false package_id=ark-ff v0.4.2 (https://github.com/arkworks-rs/algebra/?rev=2a80c54#2a80c546) target="ark_ff"}: cargo::core::compiler::fingerprint: fingerprint dirty for ark-ff v0.4.2 (https://github.com/arkworks-rs/algebra/?rev=2a80c54#2a80c546)/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("ark_ff", ["lib"], "/Users/yuhang/.cargo/git/checkouts/algebra-5142117e1244ae01/2a80c54/ff/src/lib.rs", Edition2021) }
+   0.160393833s  INFO prepare_target{force=false package_id=ark-ff v0.4.2 (https://github.com/arkworks-rs/algebra/?rev=2a80c54#2a80c546) target="ark_ff"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "ark_serialize" })
+   0.162019458s  INFO prepare_target{force=false package_id=ark-serialize v0.4.2 (https://github.com/arkworks-rs/algebra/?rev=2a80c54#2a80c546) target="ark_serialize"}: cargo::core::compiler::fingerprint: fingerprint dirty for ark-serialize v0.4.2 (https://github.com/arkworks-rs/algebra/?rev=2a80c54#2a80c546)/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("ark_serialize", ["lib"], "/Users/yuhang/.cargo/git/checkouts/algebra-5142117e1244ae01/2a80c54/serialize/src/lib.rs", Edition2021) }
+   0.162024625s  INFO prepare_target{force=false package_id=ark-serialize v0.4.2 (https://github.com/arkworks-rs/algebra/?rev=2a80c54#2a80c546) target="ark_serialize"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDependency { name: "ark_serialize_derive", dep_mtime: FileTime { seconds: 1763644865, nanos: 41398881 }, max_mtime: FileTime { seconds: 1763644850, nanos: 113887667 } })
+   0.162474417s  INFO prepare_target{force=false package_id=ark-std v0.4.0 target="ark_std"}: cargo::core::compiler::fingerprint: fingerprint dirty for ark-std v0.4.0/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("ark_std", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/ark-std-0.4.0/src/lib.rs", Edition2021) }
+   0.162697750s  INFO prepare_target{force=false package_id=ark-std v0.4.0 target="ark_std"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "num_traits" })
+   0.163385833s  INFO prepare_target{force=false package_id=num-traits v0.2.19 target="num_traits"}: cargo::core::compiler::fingerprint: fingerprint dirty for num-traits v0.2.19/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("num_traits", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/num-traits-0.2.19/src/lib.rs", Edition2021) }
+   0.163390542s  INFO prepare_target{force=false package_id=num-traits v0.2.19 target="num_traits"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDependency { name: "build_script_build", dep_mtime: FileTime { seconds: 1763644858, nanos: 866387539 }, max_mtime: FileTime { seconds: 1763644850, nanos: 624181230 } })
+   0.163689000s  INFO prepare_target{force=false package_id=rand v0.8.5 target="rand"}: cargo::core::compiler::fingerprint: fingerprint dirty for rand v0.8.5/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("rand", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/rand-0.8.5/src/lib.rs", Edition2018) }
+   0.163694292s  INFO prepare_target{force=false package_id=rand v0.8.5 target="rand"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "rand_chacha" })
+   0.164080500s  INFO prepare_target{force=false package_id=libc v0.2.177 target="libc"}: cargo::core::compiler::fingerprint: fingerprint dirty for libc v0.2.177/Check { test: false }/TargetInner { ..: lib_target("libc", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/libc-0.2.177/src/lib.rs", Edition2021) }
+   0.164085375s  INFO prepare_target{force=false package_id=libc v0.2.177 target="libc"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDependency { name: "build_script_build", dep_mtime: FileTime { seconds: 1763644857, nanos: 783100613 }, max_mtime: FileTime { seconds: 1763644850, nanos: 520580830 } })
+   0.164544083s  INFO prepare_target{force=false package_id=rand_chacha v0.3.1 target="rand_chacha"}: cargo::core::compiler::fingerprint: fingerprint dirty for rand_chacha v0.3.1/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("rand_chacha", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/rand_chacha-0.3.1/src/lib.rs", Edition2018) }
+   0.164548625s  INFO prepare_target{force=false package_id=rand_chacha v0.3.1 target="rand_chacha"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "ppv_lite86" })
+   0.165141833s  INFO prepare_target{force=false package_id=ppv-lite86 v0.2.21 target="ppv_lite86"}: cargo::core::compiler::fingerprint: fingerprint dirty for ppv-lite86 v0.2.21/Check { test: false }/TargetInner { ..: lib_target("ppv_lite86", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/ppv-lite86-0.2.21/src/lib.rs", Edition2021) }
+   0.165147542s  INFO prepare_target{force=false package_id=ppv-lite86 v0.2.21 target="ppv_lite86"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "zerocopy" })
+   0.165869750s  INFO prepare_target{force=false package_id=zerocopy v0.8.27 target="zerocopy"}: cargo::core::compiler::fingerprint: fingerprint dirty for zerocopy v0.8.27/Check { test: false }/TargetInner { ..: lib_target("zerocopy", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/zerocopy-0.8.27/src/lib.rs", Edition2021) }
+   0.165873500s  INFO prepare_target{force=false package_id=zerocopy v0.8.27 target="zerocopy"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDependency { name: "zerocopy_derive", dep_mtime: FileTime { seconds: 1763644866, nanos: 207782298 }, max_mtime: FileTime { seconds: 1763644851, nanos: 91341017 } })
+   0.166692500s  INFO prepare_target{force=false package_id=rand_core v0.6.4 target="rand_core"}: cargo::core::compiler::fingerprint: fingerprint dirty for rand_core v0.6.4/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("rand_core", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/rand_core-0.6.4/src/lib.rs", Edition2018) }
+   0.166696917s  INFO prepare_target{force=false package_id=rand_core v0.6.4 target="rand_core"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "getrandom" })
+   0.167014875s  INFO prepare_target{force=false package_id=getrandom v0.2.16 target="getrandom"}: cargo::core::compiler::fingerprint: fingerprint dirty for getrandom v0.2.16/Check { test: false }/TargetInner { ..: lib_target("getrandom", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/getrandom-0.2.16/src/lib.rs", Edition2018) }
+   0.167018292s  INFO prepare_target{force=false package_id=getrandom v0.2.16 target="getrandom"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "libc" })
+   0.169298208s  INFO prepare_target{force=false package_id=rayon v1.11.0 target="rayon"}: cargo::core::compiler::fingerprint: fingerprint dirty for rayon v1.11.0/Check { test: false }/TargetInner { ..: lib_target("rayon", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/rayon-1.11.0/src/lib.rs", Edition2021) }
+   0.169309208s  INFO prepare_target{force=false package_id=rayon v1.11.0 target="rayon"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "rayon_core" })
+   0.170105875s  INFO prepare_target{force=false package_id=rayon-core v1.13.0 target="rayon_core"}: cargo::core::compiler::fingerprint: fingerprint dirty for rayon-core v1.13.0/Check { test: false }/TargetInner { ..: lib_target("rayon_core", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/rayon-core-1.13.0/src/lib.rs", Edition2021) }
+   0.170109958s  INFO prepare_target{force=false package_id=rayon-core v1.13.0 target="rayon_core"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDependency { name: "build_script_build", dep_mtime: FileTime { seconds: 1763644857, nanos: 782951907 }, max_mtime: FileTime { seconds: 1763644850, nanos: 730028974 } })
+   0.171500583s  INFO prepare_target{force=false package_id=crossbeam-deque v0.8.6 target="crossbeam_deque"}: cargo::core::compiler::fingerprint: fingerprint dirty for crossbeam-deque v0.8.6/Check { test: false }/TargetInner { ..: lib_target("crossbeam_deque", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/crossbeam-deque-0.8.6/src/lib.rs", Edition2021) }
+   0.171520042s  INFO prepare_target{force=false package_id=crossbeam-deque v0.8.6 target="crossbeam_deque"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "crossbeam_epoch" })
+   0.172674917s  INFO prepare_target{force=false package_id=crossbeam-epoch v0.9.18 target="crossbeam_epoch"}: cargo::core::compiler::fingerprint: fingerprint dirty for crossbeam-epoch v0.9.18/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("crossbeam_epoch", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/crossbeam-epoch-0.9.18/src/lib.rs", Edition2021) }
+   0.172684042s  INFO prepare_target{force=false package_id=crossbeam-epoch v0.9.18 target="crossbeam_epoch"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDependency { name: "crossbeam_utils", dep_mtime: FileTime { seconds: 1763644850, nanos: 413851181 }, max_mtime: FileTime { seconds: 1763644850, nanos: 405859958 } })
+   0.174488750s  INFO prepare_target{force=false package_id=digest v0.10.7 target="digest"}: cargo::core::compiler::fingerprint: fingerprint dirty for digest v0.10.7/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("digest", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/digest-0.10.7/src/lib.rs", Edition2018) }
+   0.174494333s  INFO prepare_target{force=false package_id=digest v0.10.7 target="digest"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "crypto_common" })
+   0.174827417s  INFO prepare_target{force=false package_id=block-buffer v0.10.4 target="block_buffer"}: cargo::core::compiler::fingerprint: fingerprint dirty for block-buffer v0.10.4/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("block_buffer", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/block-buffer-0.10.4/src/lib.rs", Edition2018) }
+   0.174833000s  INFO prepare_target{force=false package_id=block-buffer v0.10.4 target="block_buffer"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "generic_array" })
+   0.175191375s  INFO prepare_target{force=false package_id=generic-array v0.14.7 target="generic_array"}: cargo::core::compiler::fingerprint: fingerprint dirty for generic-array v0.14.7/Check { test: false }/TargetInner { ..: lib_target("generic_array", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/generic-array-0.14.7/src/lib.rs", Edition2015) }
+   0.175196292s  INFO prepare_target{force=false package_id=generic-array v0.14.7 target="generic_array"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDependency { name: "typenum", dep_mtime: FileTime { seconds: 1763644851, nanos: 51580025 }, max_mtime: FileTime { seconds: 1763644850, nanos: 429550464 } })
+   0.176621833s  INFO prepare_target{force=false package_id=crypto-common v0.1.7 target="crypto_common"}: cargo::core::compiler::fingerprint: fingerprint dirty for crypto-common v0.1.7/Check { test: false }/TargetInner { ..: lib_target("crypto_common", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/crypto-common-0.1.7/src/lib.rs", Edition2018) }
+   0.176626667s  INFO prepare_target{force=false package_id=crypto-common v0.1.7 target="crypto_common"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDependency { name: "typenum", dep_mtime: FileTime { seconds: 1763644851, nanos: 51580025 }, max_mtime: FileTime { seconds: 1763644850, nanos: 413969888 } })
+   0.177035375s  INFO prepare_target{force=false package_id=num-bigint v0.4.6 target="num_bigint"}: cargo::core::compiler::fingerprint: fingerprint dirty for num-bigint v0.4.6/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("num_bigint", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/num-bigint-0.4.6/src/lib.rs", Edition2021) }
+   0.177039292s  INFO prepare_target{force=false package_id=num-bigint v0.4.6 target="num_bigint"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "num_traits" })
+   0.177601625s  INFO prepare_target{force=false package_id=num-integer v0.1.46 target="num_integer"}: cargo::core::compiler::fingerprint: fingerprint dirty for num-integer v0.1.46/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("num_integer", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/num-integer-0.1.46/src/lib.rs", Edition2018) }
+   0.177606542s  INFO prepare_target{force=false package_id=num-integer v0.1.46 target="num_integer"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "num_traits" })
+   0.179425417s  INFO prepare_target{force=false package_id=zeroize v1.8.2 target="zeroize"}: cargo::core::compiler::fingerprint: fingerprint dirty for zeroize v1.8.2/Check { test: false }/TargetInner { ..: lib_target("zeroize", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/zeroize-1.8.2/src/lib.rs", Edition2021) }
+   0.179449583s  INFO prepare_target{force=false package_id=zeroize v1.8.2 target="zeroize"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDependency { name: "zeroize_derive", dep_mtime: FileTime { seconds: 1763644865, nanos: 524904081 }, max_mtime: FileTime { seconds: 1763644851, nanos: 131473836 } })
+   0.180654708s  INFO prepare_target{force=false package_id=ark-poly v0.4.2 (https://github.com/arkworks-rs/algebra/?rev=2a80c54#2a80c546) target="ark_poly"}: cargo::core::compiler::fingerprint: fingerprint dirty for ark-poly v0.4.2 (https://github.com/arkworks-rs/algebra/?rev=2a80c54#2a80c546)/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("ark_poly", ["lib"], "/Users/yuhang/.cargo/git/checkouts/algebra-5142117e1244ae01/2a80c54/poly/src/lib.rs", Edition2021) }
+   0.180661083s  INFO prepare_target{force=false package_id=ark-poly v0.4.2 (https://github.com/arkworks-rs/algebra/?rev=2a80c54#2a80c546) target="ark_poly"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "ark_serialize" })
+   0.181093875s  INFO prepare_target{force=false package_id=hashbrown v0.14.5 target="hashbrown"}: cargo::core::compiler::fingerprint: fingerprint dirty for hashbrown v0.14.5/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("hashbrown", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/hashbrown-0.14.5/src/lib.rs", Edition2021) }
+   0.181110333s  INFO prepare_target{force=false package_id=hashbrown v0.14.5 target="hashbrown"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "ahash" })
+   0.181821292s  INFO prepare_target{force=false package_id=ahash v0.8.12 target="ahash"}: cargo::core::compiler::fingerprint: fingerprint dirty for ahash v0.8.12/Check { test: false }/TargetInner { ..: lib_target("ahash", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/ahash-0.8.12/src/lib.rs", Edition2018) }
+   0.181826458s  INFO prepare_target{force=false package_id=ahash v0.8.12 target="ahash"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDependency { name: "build_script_build", dep_mtime: FileTime { seconds: 1763644858, nanos: 856544550 }, max_mtime: FileTime { seconds: 1763644849, nanos: 932436097 } })
+   0.182509208s  INFO prepare_target{force=false package_id=ark-bn254 v0.4.0 (https://github.com/arkworks-rs/curves/?rev=8c0256a#8c0256ac) target="ark_bn254"}: cargo::core::compiler::fingerprint: fingerprint dirty for ark-bn254 v0.4.0 (https://github.com/arkworks-rs/curves/?rev=8c0256a#8c0256ac)/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("ark_bn254", ["lib"], "/Users/yuhang/.cargo/git/checkouts/curves-3037586c66aa3ff4/8c0256a/bn254/src/lib.rs", Edition2021) }
+   0.182513958s  INFO prepare_target{force=false package_id=ark-bn254 v0.4.0 (https://github.com/arkworks-rs/curves/?rev=8c0256a#8c0256ac) target="ark_bn254"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "ark_ec" })
+   0.182939708s  INFO prepare_target{force=false package_id=ark-crypto-primitives v0.4.0 (https://github.com/arkworks-rs/crypto-primitives?rev=d27a5c8#d27a5c83) target="ark_crypto_primitives"}: cargo::core::compiler::fingerprint: fingerprint dirty for ark-crypto-primitives v0.4.0 (https://github.com/arkworks-rs/crypto-primitives?rev=d27a5c8#d27a5c83)/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("ark_crypto_primitives", ["lib"], "/Users/yuhang/.cargo/git/checkouts/crypto-primitives-f947515059a146b3/d27a5c8/src/lib.rs", Edition2021) }
+   0.182944542s  INFO prepare_target{force=false package_id=ark-crypto-primitives v0.4.0 (https://github.com/arkworks-rs/crypto-primitives?rev=d27a5c8#d27a5c83) target="ark_crypto_primitives"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "ark_serialize" })
+   0.183457333s  INFO prepare_target{force=false package_id=ark-r1cs-std v0.4.0 (https://github.com/arkworks-rs/r1cs-std/?rev=2ca3bd7#2ca3bd7d) target="ark_r1cs_std"}: cargo::core::compiler::fingerprint: fingerprint dirty for ark-r1cs-std v0.4.0 (https://github.com/arkworks-rs/r1cs-std/?rev=2ca3bd7#2ca3bd7d)/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("ark_r1cs_std", ["lib"], "/Users/yuhang/.cargo/git/checkouts/r1cs-std-42f6c06fd5edcc65/2ca3bd7/src/lib.rs", Edition2021) }
+   0.183461292s  INFO prepare_target{force=false package_id=ark-r1cs-std v0.4.0 (https://github.com/arkworks-rs/r1cs-std/?rev=2ca3bd7#2ca3bd7d) target="ark_r1cs_std"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "ark_relations" })
+   0.183949083s  INFO prepare_target{force=false package_id=ark-relations v0.4.0 target="ark_relations"}: cargo::core::compiler::fingerprint: fingerprint dirty for ark-relations v0.4.0/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("ark_relations", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/ark-relations-0.4.0/src/lib.rs", Edition2021) }
+   0.183953292s  INFO prepare_target{force=false package_id=ark-relations v0.4.0 target="ark_relations"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDependency { name: "tracing_subscriber", dep_mtime: FileTime { seconds: 1763644851, nanos: 38989033 }, max_mtime: FileTime { seconds: 1763644850, nanos: 110754502 } })
+   0.184519167s  INFO prepare_target{force=false package_id=tracing v0.1.41 target="tracing"}: cargo::core::compiler::fingerprint: fingerprint dirty for tracing v0.1.41/Check { test: false }/TargetInner { ..: lib_target("tracing", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/tracing-0.1.41/src/lib.rs", Edition2018) }
+   0.184523458s  INFO prepare_target{force=false package_id=tracing v0.1.41 target="tracing"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDependency { name: "tracing_attributes", dep_mtime: FileTime { seconds: 1763644866, nanos: 177587629 }, max_mtime: FileTime { seconds: 1763644851, nanos: 8132168 } })
+   0.187508542s  INFO prepare_target{force=false package_id=ark-snark v0.4.0 target="ark_snark"}: cargo::core::compiler::fingerprint: fingerprint dirty for ark-snark v0.4.0/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("ark_snark", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/ark-snark-0.4.0/src/lib.rs", Edition2021) }
+   0.187517667s  INFO prepare_target{force=false package_id=ark-snark v0.4.0 target="ark_snark"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "ark_serialize" })
+   0.242411625s  INFO prepare_target{force=false package_id=blake2 v0.10.6 target="blake2"}: cargo::core::compiler::fingerprint: fingerprint dirty for blake2 v0.10.6/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("blake2", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/blake2-0.10.6/src/lib.rs", Edition2018) }
+   0.242601333s  INFO prepare_target{force=false package_id=blake2 v0.10.6 target="blake2"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "digest" })
+   0.244357458s  INFO prepare_target{force=false package_id=sha2 v0.10.9 target="sha2"}: cargo::core::compiler::fingerprint: fingerprint dirty for sha2 v0.10.9/Check { test: false }/TargetInner { ..: lib_target("sha2", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/sha2-0.10.9/src/lib.rs", Edition2018) }
+   0.244384500s  INFO prepare_target{force=false package_id=sha2 v0.10.9 target="sha2"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "digest" })
+   0.260031042s  INFO prepare_target{force=false package_id=cpufeatures v0.2.17 target="cpufeatures"}: cargo::core::compiler::fingerprint: fingerprint dirty for cpufeatures v0.2.17/Check { test: false }/TargetInner { ..: lib_target("cpufeatures", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/cpufeatures-0.2.17/src/lib.rs", Edition2018) }
+   0.260045417s  INFO prepare_target{force=false package_id=cpufeatures v0.2.17 target="cpufeatures"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "libc" })
+   0.260445375s  INFO prepare_target{force=false package_id=ark-grumpkin v0.4.0 (https://github.com/arkworks-rs/curves/?rev=8c0256a#8c0256ac) target="ark_grumpkin"}: cargo::core::compiler::fingerprint: fingerprint dirty for ark-grumpkin v0.4.0 (https://github.com/arkworks-rs/curves/?rev=8c0256a#8c0256ac)/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("ark_grumpkin", ["lib"], "/Users/yuhang/.cargo/git/checkouts/curves-3037586c66aa3ff4/8c0256a/grumpkin/src/lib.rs", Edition2021) }
+   0.260452417s  INFO prepare_target{force=false package_id=ark-grumpkin v0.4.0 (https://github.com/arkworks-rs/curves/?rev=8c0256a#8c0256ac) target="ark_grumpkin"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "ark_ec" })
+   0.260924542s  INFO prepare_target{force=false package_id=ark-vesta v0.4.0 (https://github.com/arkworks-rs/curves/?rev=8c0256a#8c0256ac) target="ark_vesta"}: cargo::core::compiler::fingerprint: fingerprint dirty for ark-vesta v0.4.0 (https://github.com/arkworks-rs/curves/?rev=8c0256a#8c0256ac)/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("ark_vesta", ["lib"], "/Users/yuhang/.cargo/git/checkouts/curves-3037586c66aa3ff4/8c0256a/vesta/src/lib.rs", Edition2021) }
+   0.260930708s  INFO prepare_target{force=false package_id=ark-vesta v0.4.0 (https://github.com/arkworks-rs/curves/?rev=8c0256a#8c0256ac) target="ark_vesta"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "ark_pallas" })
+   0.261358667s  INFO prepare_target{force=false package_id=ark-pallas v0.4.0 (https://github.com/arkworks-rs/curves/?rev=8c0256a#8c0256ac) target="ark_pallas"}: cargo::core::compiler::fingerprint: fingerprint dirty for ark-pallas v0.4.0 (https://github.com/arkworks-rs/curves/?rev=8c0256a#8c0256ac)/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("ark_pallas", ["lib"], "/Users/yuhang/.cargo/git/checkouts/curves-3037586c66aa3ff4/8c0256a/pallas/src/lib.rs", Edition2021) }
+   0.261363708s  INFO prepare_target{force=false package_id=ark-pallas v0.4.0 (https://github.com/arkworks-rs/curves/?rev=8c0256a#8c0256ac) target="ark_pallas"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "ark_ec" })
+   0.262767833s  INFO prepare_target{force=false package_id=bincode v1.3.3 target="bincode"}: cargo::core::compiler::fingerprint: fingerprint dirty for bincode v1.3.3/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("bincode", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/bincode-1.3.3/src/lib.rs", Edition2015) }
+   0.262777792s  INFO prepare_target{force=false package_id=bincode v1.3.3 target="bincode"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "serde" })
+   0.263317583s  INFO prepare_target{force=false package_id=serde v1.0.228 target="serde"}: cargo::core::compiler::fingerprint: fingerprint dirty for serde v1.0.228/Check { test: false }/TargetInner { ..: lib_target("serde", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/serde-1.0.228/src/lib.rs", Edition2021) }
+   0.263324375s  INFO prepare_target{force=false package_id=serde v1.0.228 target="serde"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDependency { name: "serde_derive", dep_mtime: FileTime { seconds: 1763644867, nanos: 241251461 }, max_mtime: FileTime { seconds: 1763644850, nanos: 841945259 } })
+   0.265896667s  INFO prepare_target{force=false package_id=serde_core v1.0.228 target="serde_core"}: cargo::core::compiler::fingerprint: fingerprint dirty for serde_core v1.0.228/Check { test: false }/TargetInner { ..: lib_target("serde_core", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/serde_core-1.0.228/src/lib.rs", Edition2021) }
+   0.265904667s  INFO prepare_target{force=false package_id=serde_core v1.0.228 target="serde_core"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDependency { name: "build_script_build", dep_mtime: FileTime { seconds: 1763644857, nanos: 790758799 }, max_mtime: FileTime { seconds: 1763644850, nanos: 883368519 } })
+   0.266468542s  INFO prepare_target{force=false package_id=criterion v0.5.1 target="criterion"}: cargo::core::compiler::fingerprint: fingerprint dirty for criterion v0.5.1/Check { test: false }/TargetInner { name_inferred: true, benched: false, ..: lib_target("criterion", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/criterion-0.5.1/src/lib.rs", Edition2018) }
+   0.266474167s  INFO prepare_target{force=false package_id=criterion v0.5.1 target="criterion"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "plotters" })
+   0.267814583s  INFO prepare_target{force=false package_id=ciborium v0.2.2 target="ciborium"}: cargo::core::compiler::fingerprint: fingerprint dirty for ciborium v0.2.2/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("ciborium", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/ciborium-0.2.2/src/lib.rs", Edition2021) }
+   0.267821625s  INFO prepare_target{force=false package_id=ciborium v0.2.2 target="ciborium"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "ciborium_ll" })
+   0.271664708s  INFO prepare_target{force=false package_id=ciborium-ll v0.2.2 target="ciborium_ll"}: cargo::core::compiler::fingerprint: fingerprint dirty for ciborium-ll v0.2.2/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("ciborium_ll", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/ciborium-ll-0.2.2/src/lib.rs", Edition2021) }
+   0.271682958s  INFO prepare_target{force=false package_id=ciborium-ll v0.2.2 target="ciborium_ll"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "half" })
+   0.272916083s  INFO prepare_target{force=false package_id=half v2.7.1 target="half"}: cargo::core::compiler::fingerprint: fingerprint dirty for half v2.7.1/Check { test: false }/TargetInner { ..: lib_target("half", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/half-2.7.1/src/lib.rs", Edition2021) }
+   0.272925333s  INFO prepare_target{force=false package_id=half v2.7.1 target="half"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "zerocopy" })
+   0.273186583s  INFO prepare_target{force=false package_id=clap v4.5.53 target="clap"}: cargo::core::compiler::fingerprint: fingerprint dirty for clap v4.5.53/Check { test: false }/TargetInner { benched: false, ..: lib_target("clap", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/clap-4.5.53/src/lib.rs", Edition2021) }
+   0.273191917s  INFO prepare_target{force=false package_id=clap v4.5.53 target="clap"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "clap_builder" })
+   0.273537333s  INFO prepare_target{force=false package_id=clap_builder v4.5.53 target="clap_builder"}: cargo::core::compiler::fingerprint: fingerprint dirty for clap_builder v4.5.53/Check { test: false }/TargetInner { benched: false, ..: lib_target("clap_builder", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/clap_builder-4.5.53/src/lib.rs", Edition2021) }
+   0.273542333s  INFO prepare_target{force=false package_id=clap_builder v4.5.53 target="clap_builder"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDependency { name: "clap_lex", dep_mtime: FileTime { seconds: 1763644850, nanos: 221347929 }, max_mtime: FileTime { seconds: 1763644850, nanos: 220242570 } })
+   0.275537125s  INFO prepare_target{force=false package_id=criterion-plot v0.5.0 target="criterion_plot"}: cargo::core::compiler::fingerprint: fingerprint dirty for criterion-plot v0.5.0/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("criterion_plot", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/criterion-plot-0.5.0/src/lib.rs", Edition2018) }
+   0.275543042s  INFO prepare_target{force=false package_id=criterion-plot v0.5.0 target="criterion_plot"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDependency { name: "itertools", dep_mtime: FileTime { seconds: 1763644850, nanos: 473140152 }, max_mtime: FileTime { seconds: 1763644850, nanos: 394390783 } })
+   0.276488833s  INFO prepare_target{force=false package_id=is-terminal v0.4.17 target="is_terminal"}: cargo::core::compiler::fingerprint: fingerprint dirty for is-terminal v0.4.17/Check { test: false }/TargetInner { ..: lib_target("is_terminal", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/is-terminal-0.4.17/src/lib.rs", Edition2018) }
+   0.276493875s  INFO prepare_target{force=false package_id=is-terminal v0.4.17 target="is_terminal"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "libc" })
+   0.276906333s  INFO prepare_target{force=false package_id=plotters v0.3.7 target="plotters"}: cargo::core::compiler::fingerprint: fingerprint dirty for plotters v0.3.7/Check { test: false }/TargetInner { ..: lib_target("plotters", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/plotters-0.3.7/src/lib.rs", Edition2018) }
+   0.276912458s  INFO prepare_target{force=false package_id=plotters v0.3.7 target="plotters"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "num_traits" })
+   0.277772458s  INFO prepare_target{force=false package_id=regex v1.12.2 target="regex"}: cargo::core::compiler::fingerprint: fingerprint dirty for regex v1.12.2/Check { test: false }/TargetInner { ..: lib_target("regex", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/regex-1.12.2/src/lib.rs", Edition2021) }
+   0.277778750s  INFO prepare_target{force=false package_id=regex v1.12.2 target="regex"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "regex_automata" })
+   0.278316958s  INFO prepare_target{force=false package_id=regex-automata v0.4.13 target="regex_automata"}: cargo::core::compiler::fingerprint: fingerprint dirty for regex-automata v0.4.13/Check { test: false }/TargetInner { benched: false, ..: lib_target("regex_automata", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/regex-automata-0.4.13/src/lib.rs", Edition2021) }
+   0.278322042s  INFO prepare_target{force=false package_id=regex-automata v0.4.13 target="regex_automata"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDependency { name: "regex_syntax", dep_mtime: FileTime { seconds: 1763644850, nanos: 799577595 }, max_mtime: FileTime { seconds: 1763644850, nanos: 754368762 } })
+   0.278672042s  INFO prepare_target{force=false package_id=serde_json v1.0.145 target="serde_json"}: cargo::core::compiler::fingerprint: fingerprint dirty for serde_json v1.0.145/Check { test: false }/TargetInner { ..: lib_target("serde_json", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/serde_json-1.0.145/src/lib.rs", Edition2021) }
+   0.278676500s  INFO prepare_target{force=false package_id=serde_json v1.0.145 target="serde_json"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "serde_core" })
+   0.280128750s  INFO prepare_target{force=false package_id=tinytemplate v1.2.1 target="tinytemplate"}: cargo::core::compiler::fingerprint: fingerprint dirty for tinytemplate v1.2.1/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("tinytemplate", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/tinytemplate-1.2.1/src/lib.rs", Edition2015) }
+   0.280133625s  INFO prepare_target{force=false package_id=tinytemplate v1.2.1 target="tinytemplate"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "serde_json" })
+   0.280965500s  INFO prepare_target{force=false package_id=crossbeam v0.8.4 target="crossbeam"}: cargo::core::compiler::fingerprint: fingerprint dirty for crossbeam v0.8.4/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("crossbeam", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/crossbeam-0.8.4/src/lib.rs", Edition2021) }
+   0.280971833s  INFO prepare_target{force=false package_id=crossbeam v0.8.4 target="crossbeam"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "crossbeam_queue" })
+   0.281437583s  INFO prepare_target{force=false package_id=crossbeam-channel v0.5.15 target="crossbeam_channel"}: cargo::core::compiler::fingerprint: fingerprint dirty for crossbeam-channel v0.5.15/Check { test: false }/TargetInner { ..: lib_target("crossbeam_channel", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/crossbeam-channel-0.5.15/src/lib.rs", Edition2021) }
+   0.281443375s  INFO prepare_target{force=false package_id=crossbeam-channel v0.5.15 target="crossbeam_channel"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDependency { name: "crossbeam_utils", dep_mtime: FileTime { seconds: 1763644850, nanos: 413851181 }, max_mtime: FileTime { seconds: 1763644850, nanos: 395671932 } })
+   0.281997083s  INFO prepare_target{force=false package_id=crossbeam-queue v0.3.12 target="crossbeam_queue"}: cargo::core::compiler::fingerprint: fingerprint dirty for crossbeam-queue v0.3.12/Check { test: false }/TargetInner { ..: lib_target("crossbeam_queue", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/crossbeam-queue-0.3.12/src/lib.rs", Edition2021) }
+   0.282004625s  INFO prepare_target{force=false package_id=crossbeam-queue v0.3.12 target="crossbeam_queue"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDependency { name: "crossbeam_utils", dep_mtime: FileTime { seconds: 1763644850, nanos: 413851181 }, max_mtime: FileTime { seconds: 1763644850, nanos: 406209328 } })
+   0.282372542s  INFO prepare_target{force=false package_id=num v0.4.3 target="num"}: cargo::core::compiler::fingerprint: fingerprint dirty for num v0.4.3/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("num", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/num-0.4.3/src/lib.rs", Edition2021) }
+   0.282378333s  INFO prepare_target{force=false package_id=num v0.4.3 target="num"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "num_rational" })
+   0.282806708s  INFO prepare_target{force=false package_id=num-complex v0.4.6 target="num_complex"}: cargo::core::compiler::fingerprint: fingerprint dirty for num-complex v0.4.6/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("num_complex", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/num-complex-0.4.6/src/lib.rs", Edition2021) }
+   0.282812875s  INFO prepare_target{force=false package_id=num-complex v0.4.6 target="num_complex"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "num_traits" })
+   0.284526250s  INFO prepare_target{force=false package_id=num-iter v0.1.45 target="num_iter"}: cargo::core::compiler::fingerprint: fingerprint dirty for num-iter v0.1.45/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("num_iter", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/num-iter-0.1.45/src/lib.rs", Edition2018) }
+   0.284531208s  INFO prepare_target{force=false package_id=num-iter v0.1.45 target="num_iter"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "num_traits" })
+   0.285053500s  INFO prepare_target{force=false package_id=num-rational v0.4.2 target="num_rational"}: cargo::core::compiler::fingerprint: fingerprint dirty for num-rational v0.4.2/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("num_rational", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/num-rational-0.4.2/src/lib.rs", Edition2021) }
+   0.285057708s  INFO prepare_target{force=false package_id=num-rational v0.4.2 target="num_rational"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "num_traits" })
+   0.285457708s  INFO prepare_target{force=false package_id=sha3 v0.10.8 target="sha3"}: cargo::core::compiler::fingerprint: fingerprint dirty for sha3 v0.10.8/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("sha3", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/sha3-0.10.8/src/lib.rs", Edition2018) }
+   0.285462042s  INFO prepare_target{force=false package_id=sha3 v0.10.8 target="sha3"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "keccak" })
+   0.287364000s  INFO prepare_target{force=false package_id=keccak v0.1.5 target="keccak"}: cargo::core::compiler::fingerprint: fingerprint dirty for keccak v0.1.5/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("keccak", ["lib"], "/Users/yuhang/.cargo/registry/src/mirrors.tuna.tsinghua.edu.cn-e791a3f93f26854f/keccak-0.1.5/src/lib.rs", Edition2018) }
+   0.287373875s  INFO prepare_target{force=false package_id=keccak v0.1.5 target="keccak"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "cpufeatures" })
+   0.288306708s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="iris"}: cargo::core::compiler::fingerprint: fingerprint dirty for iris v0.1.0 (/Users/yuhang/Iris)/Check { test: true }/TargetInner { name_inferred: true, ..: lib_target("iris", ["lib"], "/Users/yuhang/Iris/src/lib.rs", Edition2021) }
+   0.288314000s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="iris"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "bincode" })
+   0.290153292s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="accumulate"}: cargo::core::compiler::fingerprint: fingerprint dirty for iris v0.1.0 (/Users/yuhang/Iris)/Check { test: true }/TargetInner { kind: "bench", name: "accumulate", tested: false, harness: false, ..: with_path("/Users/yuhang/Iris/benches/accumulate.rs", Edition2021) }
+   0.290159083s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="accumulate"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "bincode" })
+   0.291808083s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="dual_lpn"}: cargo::core::compiler::fingerprint: fingerprint dirty for iris v0.1.0 (/Users/yuhang/Iris)/Check { test: true }/TargetInner { kind: "bench", name: "dual_lpn", tested: false, harness: false, ..: with_path("/Users/yuhang/Iris/benches/dual_lpn.rs", Edition2021) }
+   0.291824625s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="dual_lpn"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "bincode" })
+   0.293563625s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="dual_steps"}: cargo::core::compiler::fingerprint: fingerprint dirty for iris v0.1.0 (/Users/yuhang/Iris)/Check { test: true }/TargetInner { kind: "bench", name: "dual_steps", tested: false, harness: false, ..: with_path("/Users/yuhang/Iris/benches/dual_steps.rs", Edition2021) }
+   0.293594542s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="dual_steps"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "bincode" })
+   0.294651542s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="emsm"}: cargo::core::compiler::fingerprint: fingerprint dirty for iris v0.1.0 (/Users/yuhang/Iris)/Check { test: true }/TargetInner { kind: "bench", name: "emsm", tested: false, harness: false, ..: with_path("/Users/yuhang/Iris/benches/emsm.rs", Edition2021) }
+   0.294670500s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="emsm"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "bincode" })
+   0.297619000s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="emsm_pp"}: cargo::core::compiler::fingerprint: fingerprint dirty for iris v0.1.0 (/Users/yuhang/Iris)/Check { test: true }/TargetInner { kind: "bench", name: "emsm_pp", tested: false, harness: false, ..: with_path("/Users/yuhang/Iris/benches/emsm_pp.rs", Edition2021) }
+   0.297628875s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="emsm_pp"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "bincode" })
+   0.298332917s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="f_fold"}: cargo::core::compiler::fingerprint: fingerprint dirty for iris v0.1.0 (/Users/yuhang/Iris)/Check { test: true }/TargetInner { kind: "bench", name: "f_fold", tested: false, harness: false, ..: with_path("/Users/yuhang/Iris/benches/f_fold.rs", Edition2021) }
+   0.298336875s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="f_fold"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "bincode" })
+   0.299682958s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="groth16"}: cargo::core::compiler::fingerprint: fingerprint dirty for iris v0.1.0 (/Users/yuhang/Iris)/Check { test: true }/TargetInner { kind: "bench", name: "groth16", tested: false, harness: false, ..: with_path("/Users/yuhang/Iris/benches/groth16.rs", Edition2021) }
+   0.299687042s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="groth16"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "bincode" })
+   0.300352458s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="kzg"}: cargo::core::compiler::fingerprint: fingerprint dirty for iris v0.1.0 (/Users/yuhang/Iris)/Check { test: true }/TargetInner { kind: "bench", name: "kzg", tested: false, harness: false, ..: with_path("/Users/yuhang/Iris/benches/kzg.rs", Edition2021) }
+   0.300356875s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="kzg"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "bincode" })
+   0.303770292s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="malicious_emsm"}: cargo::core::compiler::fingerprint: fingerprint dirty for iris v0.1.0 (/Users/yuhang/Iris)/Check { test: true }/TargetInner { kind: "bench", name: "malicious_emsm", tested: false, harness: false, ..: with_path("/Users/yuhang/Iris/benches/malicious_emsm.rs", Edition2021) }
+   0.303784417s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="malicious_emsm"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "bincode" })
+   0.314008708s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="msm"}: cargo::core::compiler::fingerprint: fingerprint dirty for iris v0.1.0 (/Users/yuhang/Iris)/Check { test: true }/TargetInner { kind: "bench", name: "msm", tested: false, harness: false, ..: with_path("/Users/yuhang/Iris/benches/msm.rs", Edition2021) }
+   0.314030292s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="msm"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "bincode" })
+   0.329135958s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="nova"}: cargo::core::compiler::fingerprint: fingerprint dirty for iris v0.1.0 (/Users/yuhang/Iris)/Check { test: true }/TargetInner { kind: "bench", name: "nova", tested: false, harness: false, ..: with_path("/Users/yuhang/Iris/benches/nova.rs", Edition2021) }
+   0.329152292s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="nova"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "bincode" })
+   0.332536708s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="permutation"}: cargo::core::compiler::fingerprint: fingerprint dirty for iris v0.1.0 (/Users/yuhang/Iris)/Check { test: true }/TargetInner { kind: "bench", name: "permutation", tested: false, harness: false, ..: with_path("/Users/yuhang/Iris/benches/permutation.rs", Edition2021) }
+   0.332554875s  INFO prepare_target{force=false package_id=iris v0.1.0 (/Users/yuhang/Iris) target="permutation"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { name: "bincode" })
+    Checking libc v0.2.177
+    Checking num-traits v0.2.19
+    Checking crossbeam-epoch v0.9.18
+    Checking generic-array v0.14.7
+    Checking zerocopy v0.8.27
+    Checking zeroize v1.8.2
+    Checking serde_core v1.0.228
+    Checking tracing v0.1.41
+    Checking clap_builder v4.5.53
+    Checking regex-automata v0.4.13
+    Checking criterion-plot v0.5.0
+    Checking crossbeam-channel v0.5.15
+    Checking crossbeam-deque v0.8.6
+    Checking crossbeam-queue v0.3.12
+    Checking rayon-core v1.13.0
+    Checking getrandom v0.2.16
+    Checking cpufeatures v0.2.17
+    Checking is-terminal v0.4.17
+    Checking num-integer v0.1.46
+    Checking keccak v0.1.5
+    Checking plotters v0.3.7
+    Checking block-buffer v0.10.4
+    Checking crypto-common v0.1.7
+    Checking rand_core v0.6.4
+    Checking num-complex v0.4.6
+    Checking digest v0.10.7
+    Checking num-bigint v0.4.6
+    Checking rayon v1.11.0
+    Checking num-iter v0.1.45
+    Checking sha2 v0.10.9
+    Checking blake2 v0.10.6
+    Checking sha3 v0.10.8
+    Checking crossbeam v0.8.4
+    Checking regex v1.12.2
+    Checking clap v4.5.53
+    Checking ppv-lite86 v0.2.21
+    Checking ahash v0.8.12
+    Checking half v2.7.1
+    Checking num-rational v0.4.2
+    Checking serde v1.0.228
+    Checking serde_json v1.0.145
+    Checking hashbrown v0.14.5
+    Checking rand_chacha v0.3.1
+    Checking ciborium-ll v0.2.2
+    Checking num v0.4.3
+    Checking rand v0.8.5
+    Checking ciborium v0.2.2
+    Checking bincode v1.3.3
+    Checking tinytemplate v1.2.1
+    Checking ark-std v0.4.0
+    Checking ark-serialize v0.4.2 (https://github.com/arkworks-rs/algebra/?rev=2a80c54#2a80c546)
+    Checking criterion v0.5.1
+    Checking ark-ff v0.4.2 (https://github.com/arkworks-rs/algebra/?rev=2a80c54#2a80c546)
+    Checking ark-poly v0.4.2 (https://github.com/arkworks-rs/algebra/?rev=2a80c54#2a80c546)
+    Checking ark-relations v0.4.0
+    Checking ark-snark v0.4.0
+    Checking ark-ec v0.4.2 (https://github.com/arkworks-rs/algebra/?rev=2a80c54#2a80c546)
+    Checking ark-bn254 v0.4.0 (https://github.com/arkworks-rs/curves/?rev=8c0256a#8c0256ac)
+    Checking ark-r1cs-std v0.4.0 (https://github.com/arkworks-rs/r1cs-std/?rev=2ca3bd7#2ca3bd7d)
+    Checking ark-pallas v0.4.0 (https://github.com/arkworks-rs/curves/?rev=8c0256a#8c0256ac)
+    Checking ark-bls12-381 v0.4.0 (https://github.com/arkworks-rs/curves/?rev=3fded1f#3fded1fb)
+    Checking ark-vesta v0.4.0 (https://github.com/arkworks-rs/curves/?rev=8c0256a#8c0256ac)
+    Checking ark-grumpkin v0.4.0 (https://github.com/arkworks-rs/curves/?rev=8c0256a#8c0256ac)
+    Checking ark-crypto-primitives v0.4.0 (https://github.com/arkworks-rs/crypto-primitives?rev=d27a5c8#d27a5c83)
+    Checking iris v0.1.0 (/Users/yuhang/Iris)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 25.94s
